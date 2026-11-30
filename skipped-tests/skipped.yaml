@@ -120,12 +120,14 @@ skips:
     branches:
       - "next/3.12.x.x"
   - name: "ai-proxy-advanced-restful-azure"
-    reason: "AssertionError: Background Entity ID should be present: expected undefined to exist"
+    reason: "AssertionError: Background Entity ID should be present: expected undefined to exist on the 3.14 lines. On next/3.17.x.x the Azure requests return 401 (invalid subscription key) in the 3.17.0.0 pre-release run, attempt 5: https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141745210682"
     owner: "vincenzo.gasparo@konghq.com"
+    note: "On next/3.17.x.x, un-skip after a green run with working provider credentials."
     branches:
       - "release/3.14.*"
       - "next/3.14.*"
       - "release/3.14.0.18^" # PRs into release/3.14.0.18, matched by PR base ref (kong-ee #25269)
+      - "next/3.17.x.x" # provider credential 401s in the 3.17.0.0 pre-release run (attempt 5)
   # The guardrail suites from before kong-ee #24163 still run on these branches; the other three
   # entries below reuse this entry's reason, note and branches. The next/3.17.x.x entry is new:
   # the Azure content-safety credentials 401 in the 3.17.0.0 pre-release run, attempt 3
@@ -502,6 +504,112 @@ skips:
       - "next/3.17.x.x"
   - name: "ai-rag-injector-filter"
     reason: "The before all hooks of the pgvector, redis and valkey cases time out after 60 s because OpenAI embeddings return 401 in the 3.17.0.0 pre-release run, attempt 4, on every G[2] job: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+
+  # Failures in the 3.17.0.0 pre-release run on next/3.17.x.x, attempt 5, job G[3] (timed out at 2h):
+  # https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141745210682
+  # Only specs that ran and failed before the timeout are listed; later runs may show more.
+  - name: "ai-guardrail-openai-llm-format-chat"
+    reason: &pre_release_317_a5_reason "Fails in the 3.17.0.0 pre-release run, attempt 5, job G[3]: provider 401 (invalid API key for OpenAI, Anthropic, Gemini or Azure, also behind the guardrail suites), 60 s hook timeouts and a Converting circular structure to JSON error in some cases: https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141745210682"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-guardrail-anthropic-llm-format"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-llm-as-judge"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-aws-guardrails"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-tools-use-openai"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-rate-limiting-advanced"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-gemini-native"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-chat-reasoning-gemini-public"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-restful-gemini"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-restful-anthropic"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-dynamic-pricing"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-chat-openai-o-family"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-chat-anthropic"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-guardrail-stop-on-error"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-anthropic-count-tokens"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-response"
+    reason: *pre_release_317_a5_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-chat-reasoning-openai"
+    reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
