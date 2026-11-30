@@ -502,6 +502,14 @@ skips:
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+  # Failure in the 3.17.0.0 pre-release run on next/3.17.x.x, attempt 6, job G[3]:
+  # https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141825441134
+  - name: "ai-proxy-advanced-emb"
+    reason: "The before all hook fails with Google GenAI 401 API key not valid in the 3.17.0.0 pre-release run, attempt 6, job G[3], also after the retry: https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141825441134"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
   - name: "ai-rag-injector-filter"
     reason: "The before all hooks of the pgvector, redis and valkey cases time out after 60 s because OpenAI embeddings return 401 in the 3.17.0.0 pre-release run, attempt 4, on every G[2] job: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
