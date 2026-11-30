@@ -200,6 +200,7 @@ skips:
       - "25904/merge"
       - "25885/merge"
       - "25874/merge"
+      - "25941/merge"
   - name: "ai-a2a-prometheus"
     reason: &pre_release_317_aigw_reason "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
