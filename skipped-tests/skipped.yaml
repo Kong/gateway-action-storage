@@ -125,31 +125,14 @@ skips:
       - "release/3.14.*"
       - "next/3.14.*"
       - "release/3.14.0.18^" # PRs into release/3.14.0.18, matched by PR base ref (kong-ee #25269)
-  # The guardrail suites from before kong-ee #24163 still run on these branches; the three
-  # entries after the first one reuse its reason, note and branches. The first entry also
-  # covers next/3.17.x.x for a different reason: the Azure content-safety credentials 401
-  # in the 3.17.0.0 pre-release run, attempt 3 (https://github.com/Kong/kong-ee/actions/runs/46165322440).
+  # The guardrail suites from before kong-ee #24163 still run on these branches; the other three
+  # entries below reuse this entry's reason, note and branches. The next/3.17.x.x entry is new:
+  # the Azure content-safety credentials 401 in the 3.17.0.0 pre-release run, attempt 3
+  # (https://github.com/Kong/kong-ee/actions/runs/46165322440), so all four entries skip there.
   - name: "ai-azure-content-safety-native"
-    reason: &pre_24163_guardrails_reason "aigw-next/2.3.x, the aigw-release/2.2.* and 2.3 release lines and the 3.x lines cut before the guardrail mirror still run the guardrail suites from before kong-ee #24163. The mirrored suites pass with no skip list on aigw-master: https://github.com/Kong/kong-ee/actions/runs/42832787719 and master: https://github.com/Kong/kong-ee/actions/runs/42837860409. aigw-next/2.2.x carries them since kong-ee #24840. On next/3.17.x.x the spec fails with provider 401s in the same pre-release run, attempt 3: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    reason: &pre_24163_guardrails_reason "aigw-next/2.3.x, the aigw-release/2.2.* and 2.3 release lines and the 3.x lines cut before the guardrail mirror still run the guardrail suites from before kong-ee #24163. The mirrored suites pass with no skip list on aigw-master: https://github.com/Kong/kong-ee/actions/runs/42832787719 and master: https://github.com/Kong/kong-ee/actions/runs/42837860409. aigw-next/2.2.x carries them since kong-ee #24840. On next/3.17.x.x the specs fail with provider 401s in the same pre-release run, attempt 3: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "vincenzo.gasparo@konghq.com"
     note: &pre_24163_guardrails_note "Drop the 2.3 line once #24163 is backported to aigw-next/2.3.x (kong-ee #24872). On next/3.17.x.x, un-skip after a green run with working provider credentials."
-    branches:
-      - "*aigw*release*2.2.*" # aigw-release/2.2.* and PRs into them named after the release (kong-ee #24123, #25574)
-      - "aigw-2.2.*" # aigw-2.2.* tags
-      - "*aigw*2.3.*" # aigw-next/2.3.x, aigw-release/2.3.*, aigw-2.3.* tags and PRs into 2.3.x
-      - "next/3.12.*"
-      - "next/3.12.x.x^" # PRs into next/3.12.x.x, once its filter matches by PR base ref
-      - "next/3.13.*"
-      - "next/3.13.x.x^" # PRs into next/3.13.x.x, matched by PR base ref (kong-ee #24977)
-      - "next/3.1*.0.*" # 3.14-3.16 patch branches, cut before kong-ee #24692-#24694
-      - "release/3.1*" # every 3.x release, also the mirrored 3.14.0.18+ and 3.15.0.8+; next/3.14-3.16.x.x and PRs into releases still run the specs
-      - "release/3.13.0.14^" # PRs into release/3.13.0.14, matched by PR base ref (kong-ee #25393)
-      - "release/3.16.0.4^" # PRs into release/3.16.0.4, matched by PR base ref (kong-ee #25394)
-      - "next/3.17.x.x" # credential 401s in the 3.17.0.0 pre-release run (attempt 3); the three entries below do not carry this branch
-  - name: "ai-azure-content-safety-custom-guardrail"
-    reason: *pre_24163_guardrails_reason
-    owner: "vincenzo.gasparo@konghq.com"
-    note: *pre_24163_guardrails_note
     branches: &pre_24163_guardrails_branches
       - "*aigw*release*2.2.*" # aigw-release/2.2.* and PRs into them named after the release (kong-ee #24123, #25574)
       - "aigw-2.2.*" # aigw-2.2.* tags
@@ -162,6 +145,12 @@ skips:
       - "release/3.1*" # every 3.x release, also the mirrored 3.14.0.18+ and 3.15.0.8+; next/3.14-3.16.x.x and PRs into releases still run the specs
       - "release/3.13.0.14^" # PRs into release/3.13.0.14, matched by PR base ref (kong-ee #25393)
       - "release/3.16.0.4^" # PRs into release/3.16.0.4, matched by PR base ref (kong-ee #25394)
+      - "next/3.17.x.x" # provider credential 401s in the 3.17.0.0 pre-release run (attempt 3)
+  - name: "ai-azure-content-safety-custom-guardrail"
+    reason: *pre_24163_guardrails_reason
+    owner: "vincenzo.gasparo@konghq.com"
+    note: *pre_24163_guardrails_note
+    branches: *pre_24163_guardrails_branches
   - name: "ai-lakera-guard"
     reason: *pre_24163_guardrails_reason
     owner: "vincenzo.gasparo@konghq.com"
