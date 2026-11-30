@@ -480,18 +480,6 @@ skips:
     note: "Un-skip after the mistral credentials work again."
     branches:
       - "25904/merge"
-  - name: "opentelemetry"
-    reason: "The HTTPS trace export times out waiting for the trace in the collector output on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run with the opentelemetry-collector exporting traces."
-    branches:
-      - "25904/merge"
-  - name: "otel-logs"
-    reason: "The collector file exporter output holds no resourceLogs, resourceMetrics or resourceSpans on the HTTP and TLS paths, amd64 and arm64, in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run with the opentelemetry-collector exporting logs and metrics."
-    branches:
-      - "25904/merge"
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
