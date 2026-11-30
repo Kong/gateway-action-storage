@@ -166,5 +166,152 @@ skips:
       - "*aigw*release*2.2.*" # aigw-release/2.2.* and PRs such as chore/aigw-release-2.2.3-cherry-picks. aigw-next/2.2.x has the fix.
       - "aigw-2.2.3*" # tag runs: aigw-2.2.3-rc.* and aigw-2.2.3. A tag run has no head ref, so the filter matches the tag name.
 
+  # Failures in the 3.17.0.0 pre-release run on next/3.17.x.x:
+  # https://github.com/Kong/kong-ee/actions/runs/46165322440
+  - name: "ai-semantic-cache-api"
+    reason: "OpenAI and Azure return 401 (invalid API key and subscription key) in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    owner: "kally.shi@konghq.com"
+    note: &pre_release_317_note "Un-skip the spec after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "aws-lambda"
+    reason: &pre_release_317_lambda_reason "should proxy request to AWS Lambda successfully returns 500 instead of 200 in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    owner: "kally.shi@konghq.com"
+    note: *pre_release_317_note
+    branches:
+      - "next/3.17.x.x"
+  - name: "aws-lambda-secret-reference"
+    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    owner: "kally.shi@konghq.com"
+    note: *pre_release_317_note
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-a2a-prometheus"
+    reason: &pre_release_317_aigw_reason "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-a2a-proxy-logging"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-aws-guardrails-semantic-cache"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-otel-metrics"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-audio"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-chat-bedrock-inference-profile"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-chat-bedrock"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-chat-openai"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-chat-reasoning-anthropic-no-effort-thinking"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-chat-reasoning-azure-openai"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-cohere-native-rerank"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-lb"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-native-format-anthropic"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-native-format-gemini"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-partials"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-rag"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-restful-bedrock"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-structured-output-azure-openai"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-proxy-advanced-structured-output-openai"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-rag-injector-proxy-otel-metrics"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-semantic-cache-otel-metrics"
+    reason: *pre_release_317_aigw_reason
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
