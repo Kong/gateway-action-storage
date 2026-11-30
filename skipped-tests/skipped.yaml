@@ -172,12 +172,16 @@ skips:
   # Failures in the 3.17.0.0 pre-release run on next/3.17.x.x:
   # https://github.com/Kong/kong-ee/actions/runs/46165322440
   - name: "ai-semantic-cache-api"
-    reason: "OpenAI and Azure return 401 (invalid API key and subscription key) in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. OpenAI returns 401 (Incorrect API key provided, key ending aCgA) in all four certificates-group jobs of the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215"
+    reason: "OpenAI and Azure return 401 (invalid API key and subscription key) in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. OpenAI returns 401 (Incorrect API key provided, key ending aCgA) in all four certificates-group jobs of the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. OpenAI returns 401 (Incorrect API key provided) in the certificates group of the next/3.14.x.x and next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119 (3.14), https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033 (3.13)"
     owner: "kally.shi@konghq.com"
     note: &pre_release_317_note "Un-skip the spec after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
       - "25904/merge"
+      - "25886/merge"
+      - "25875/merge"
+      - "25885/merge"
+      - "25874/merge"
   - name: "aws-lambda"
     reason: &pre_release_317_lambda_reason "should proxy request to AWS Lambda successfully returns 500 instead of 200 in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
@@ -185,12 +189,14 @@ skips:
     branches:
       - "next/3.17.x.x"
   - name: "aws-lambda-secret-reference"
-    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215"
+    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. The GCP vault reference cases fail in the next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033"
     owner: "kally.shi@konghq.com"
     note: *pre_release_317_note
     branches:
       - "next/3.17.x.x"
       - "25904/merge"
+      - "25885/merge"
+      - "25874/merge"
   - name: "ai-a2a-prometheus"
     reason: &pre_release_317_aigw_reason "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
@@ -204,11 +210,13 @@ skips:
     branches:
       - "next/3.17.x.x"
   - name: "ai-aws-guardrails-semantic-cache"
-    reason: *pre_release_317_aigw_reason
+    reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25886/merge"
+      - "25875/merge"
   - name: "ai-otel-metrics"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
@@ -312,11 +320,13 @@ skips:
     branches:
       - "next/3.17.x.x"
   - name: "ai-semantic-cache-otel-metrics"
-    reason: *pre_release_317_aigw_reason
+    reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25886/merge"
+      - "25875/merge"
   # Wave 2: the same pre-release run progressed past the first skip list and the next AI
   # groups failed with the same provider 401s: attempt 3 of
   # https://github.com/Kong/kong-ee/actions/runs/46165322440
@@ -447,11 +457,20 @@ skips:
     branches:
       - "next/3.17.x.x"
   - name: "ai-semantic-cache-partials"
-    reason: *pre_release_317_wave2_reason
+    reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25886/merge"
+      - "25875/merge"
+  - name: "ai-semantic-cache-embeddings"
+    reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.14.x.x with working OpenAI credentials."
+    branches:
+      - "25886/merge"
+      - "25875/merge"
   - name: "ai-semantic-response-guard"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
