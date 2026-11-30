@@ -106,6 +106,7 @@ skips:
     owner: "jp.zhou@konghq.com"
     branches:
       - "aigw-2.0.3"
+      - "next/3.17.x.x" # Gemini Live returns 1008 API key not valid in the 3.17.0.0 pre-release run, attempt 4
   - name: "ai-proxy-advanced-image-azure"
     reason: "Gateway bug on next/3.12.x.x only https://konghq.atlassian.net/browse/AG-1533"
     owner: "vincenzo.gasparo@konghq.com"
@@ -487,6 +488,22 @@ skips:
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+
+  # Failures that stay red after the retry in the 3.17.0.0 pre-release run, attempt 4:
+  # https://github.com/Kong/kong-ee/actions/runs/46165322440
+  # The ai-proxy-advanced-realtime-reasoning entry above also lists next/3.17.x.x for this run.
+  - name: "ai-proxy-advanced-emb-native-format"
+    reason: "The before all hook fails with Google GenAI 401 API key not valid on the gemini-vertex case in the 3.17.0.0 pre-release run, attempt 4, on every G[2] job: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
+    branches:
+      - "next/3.17.x.x"
+  - name: "ai-rag-injector-filter"
+    reason: "The before all hooks of the pgvector, redis and valkey cases time out after 60 s because OpenAI embeddings return 401 in the 3.17.0.0 pre-release run, attempt 4, on every G[2] job: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
 
