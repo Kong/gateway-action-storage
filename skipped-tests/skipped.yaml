@@ -172,11 +172,12 @@ skips:
   # Failures in the 3.17.0.0 pre-release run on next/3.17.x.x:
   # https://github.com/Kong/kong-ee/actions/runs/46165322440
   - name: "ai-semantic-cache-api"
-    reason: "OpenAI and Azure return 401 (invalid API key and subscription key) in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    reason: "OpenAI and Azure return 401 (invalid API key and subscription key) in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. OpenAI returns 401 (Incorrect API key provided, key ending aCgA) in all four certificates-group jobs of the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215"
     owner: "kally.shi@konghq.com"
     note: &pre_release_317_note "Un-skip the spec after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25904/merge"
   - name: "aws-lambda"
     reason: &pre_release_317_lambda_reason "should proxy request to AWS Lambda successfully returns 500 instead of 200 in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
@@ -184,11 +185,12 @@ skips:
     branches:
       - "next/3.17.x.x"
   - name: "aws-lambda-secret-reference"
-    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215"
     owner: "kally.shi@konghq.com"
     note: *pre_release_317_note
     branches:
       - "next/3.17.x.x"
+      - "25904/merge"
   - name: "ai-a2a-prometheus"
     reason: &pre_release_317_aigw_reason "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
@@ -468,6 +470,28 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+
+  # Failures in the 3.14.0.21 release pick PR run (PR #25904, release/3.14.0.21),
+  # consistent on amd64 and arm64 and across both run attempts:
+  # https://github.com/Kong/kong-ee/actions/runs/46345650215
+  - name: "metering-and-billing"
+    reason: "The real AI Proxy request fails with mistral 401 Invalid API Key in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after the mistral credentials work again."
+    branches:
+      - "25904/merge"
+  - name: "opentelemetry"
+    reason: "The HTTPS trace export times out waiting for the trace in the collector output on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run with the opentelemetry-collector exporting traces."
+    branches:
+      - "25904/merge"
+  - name: "otel-logs"
+    reason: "The collector file exporter output holds no resourceLogs, resourceMetrics or resourceSpans on the HTTP and TLS paths, amd64 and arm64, in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after a green run with the opentelemetry-collector exporting logs and metrics."
+    branches:
+      - "25904/merge"
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
