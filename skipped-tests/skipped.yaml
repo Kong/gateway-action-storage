@@ -93,7 +93,10 @@ skips_all_branches:
   - name: "aws-lambda-secret-reference"
     reason: "Old sandbox-gateway aws account is not active now"
     owner: "kally.shi@konghq.com"
-
+  - name: "ai-semantic-cache-api"
+    reason: "Skip ai-semantic-cache-api because of key removed"
+    owner: "kally.shi@konghq.com"
+    
 # Set include_descendants: true for frozen or slow-moving branches.
 # A new commit on a listed branch stops skipping existing descendants until
 # their heads include the updated tip.
