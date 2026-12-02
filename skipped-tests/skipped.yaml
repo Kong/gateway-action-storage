@@ -646,3 +646,4 @@ skips:
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
+  - "kally-tests"
