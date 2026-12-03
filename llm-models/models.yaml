@@ -156,7 +156,7 @@ common:
   "openai.embeddings.small": "text-embedding-3-small"
   "openai.embeddings.small:legacy": "text-embedding-ada-002"
   "openai.image-gen.large": "gpt-image-1"
-  "openai.image-gen.small": "gpt-image-1.5"
+  "openai.image-gen.small": "gpt-image-2.6-flare"
   "openai.realtime.medium": "gpt-4o-mini-realtime-preview"
   "openai.realtime.small": "gpt-realtime-mini"
   "openai.reason.large": "o3-pro"
