@@ -192,7 +192,7 @@ skips:
     branches:
       - "next/3.17.x.x"
   - name: "aws-lambda-secret-reference"
-    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. The GCP vault reference cases fail in the next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033"
+    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. The GCP vault reference cases fail in the next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033. The AWS vault reference cases return 500 (UnrecognizedClientException, The security token included in the request is invalid) in the kong-ee #24595 PR run: https://github.com/Kong/kong-ee/actions/runs/47055260831"
     owner: "kally.shi@konghq.com"
     note: *pre_release_317_note
     branches:
@@ -201,6 +201,7 @@ skips:
       - "25885/merge"
       - "25874/merge"
       - "25941/merge"
+      - "24595/merge"
   - name: "ai-a2a-prometheus"
     reason: &pre_release_317_aigw_reason "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
@@ -214,7 +215,7 @@ skips:
     branches:
       - "next/3.17.x.x"
   - name: "ai-aws-guardrails-semantic-cache"
-    reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119. The warmup request returns 500 in the kong-ee #25961 PR run, with the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
+    reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119. The warmup request returns 500 in the kong-ee #25961 PR run, with the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375. The warmup request returns 500 with the same AWS error in the kong-ee #26016 PR run: https://github.com/Kong/kong-ee/actions/runs/46825520064/job/143283074315"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. Remove 25961/merge when kong-ee #25962 is merged."
     branches:
@@ -222,6 +223,7 @@ skips:
       - "25886/merge"
       - "25875/merge"
       - "25961/merge"
+      - "26016/merge"
   - name: "ai-otel-metrics"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
@@ -252,6 +254,7 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-proxy-advanced-chat-reasoning-anthropic-no-effort-thinking"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
@@ -276,6 +279,7 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-proxy-advanced-native-format-anthropic"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
@@ -309,6 +313,7 @@ skips:
     branches:
       - "next/3.17.x.x"
       - "25961/merge"
+      - "26016/merge"
   - name: "ai-proxy-advanced-structured-output-azure-openai"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
@@ -327,6 +332,7 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-semantic-cache-otel-metrics"
     reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119"
     owner: "kally.shi@konghq.com"
@@ -405,6 +411,7 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-request-transformer-capture-groups"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
@@ -417,18 +424,21 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-a2a-opentelemetry-metrics"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-aws-guardrails-otel-metrics"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-proxy-advanced-anthropic-format"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
@@ -498,6 +508,7 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
 
   # Failures that stay red after the retry in the 3.17.0.0 pre-release run, attempt 4:
   # https://github.com/Kong/kong-ee/actions/runs/46165322440
@@ -557,6 +568,7 @@ skips:
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-rate-limiting-advanced"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
@@ -570,18 +582,21 @@ skips:
     branches:
       - "next/3.17.x.x"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
+      - "26016/merge"
   - name: "ai-proxy-advanced-chat-reasoning-gemini-public"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-proxy-advanced-restful-gemini"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-proxy-advanced-restful-anthropic"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
@@ -612,6 +627,7 @@ skips:
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "ai-proxy-anthropic-count-tokens"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
@@ -630,6 +646,7 @@ skips:
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
 
   # Failures in the 3.14.0.21 release pick PR run (PR #25904, release/3.14.0.21),
   # consistent on amd64 and arm64 and across both run attempts:
@@ -651,12 +668,14 @@ skips:
     note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
     branches:
       - "25961/merge"
+      - "26016/merge"
   - name: "ai-semantic-prompt-guard-partials"
     reason: "Requests return 500: 'embeddings' missing from the Bedrock response body, in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
     owner: "kally.shi@konghq.com"
     note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
     branches:
       - "25961/merge"
+      - "26016/merge"
   - name: "ai-proxy-advanced-bedrock-missing-model"
     reason: "Bedrock returns 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
     owner: "kally.shi@konghq.com"
@@ -687,6 +706,23 @@ skips:
     note: "Remove once Kong/kong-ee #25985 is merged and the branch is rebased on it."
     branches:
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
+
+
+  # Failures in the kong-ee #26016 PR run (backport-24215-to-next/3.16.x.x-v2).
+  # Bedrock requests fail with UnrecognizedClientException (The security token included in
+  # the request is invalid), the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/46825520064/job/143283074315
+  - name: "ai-proxy-advanced-chat-reasoning-bedrock"
+    reason: "Bedrock requests fail with UnrecognizedClientException (The security token included in the request is invalid) in the kong-ee #26016 PR run: https://github.com/Kong/kong-ee/actions/runs/46825520064/job/143283074315"
+    owner: "stella.hou@konghq.com"
+    note: "Un-skip after a green run with working provider credentials."
+    branches:
+      - "26016/merge"
+  - name: "ai-proxy-advanced-chat-reasoning-bedrock-openai"
+    reason: "Bedrock requests fail with UnrecognizedClientException (The security token included in the request is invalid) in the kong-ee #26016 PR run: https://github.com/Kong/kong-ee/actions/runs/46825520064/job/143283074315"
+    owner: "stella.hou@konghq.com"
+    note: "Un-skip after a green run with working provider credentials."
+    branches:
+      - "26016/merge"
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
