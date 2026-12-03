@@ -289,6 +289,7 @@ skips:
     branches:
       - "next/3.17.x.x"
       - "25961/merge"
+      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
   - name: "ai-proxy-advanced-partials"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
@@ -391,6 +392,7 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
   - name: "ai-rag-injector-acl"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
@@ -567,6 +569,7 @@ skips:
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
   - name: "ai-proxy-advanced-chat-reasoning-gemini-public"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
@@ -660,6 +663,30 @@ skips:
     note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
     branches:
       - "25961/merge"
+
+  # Failures left on Kong/kong-ee PR #26029 (AWS OIDC / Bedrock migration, head branch
+  # tests/ci-aws-oidc-bedrock-sandbox-gateway2) that the PR does not cause. They are fixed by
+  # Kong/kong-ee #25982 (Gemini 3.8 model keys, AG-2471) and #25985 (drop Claude Sonnet 4.5, AG-2604).
+  # Run: https://github.com/Kong/kong-ee/actions/runs/46945729467
+  # The skip matches the PR head branch (GITHUB_HEAD_REF). Remove it once #25982 and #25985 are merged.
+  - name: "ai-proxy-advanced-model-alias-native"
+    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so response.modelVersion no longer contains the requested model; fixed by Kong/kong-ee #25982: https://github.com/Kong/kong-ee/actions/runs/46945729467"
+    owner: "jp.zhou@konghq.com"
+    note: "Un-skip once Kong/kong-ee #25982 is merged and the branch is rebased on it."
+    branches:
+      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
+  - name: "ai-otel-openllmetry"
+    reason: "The @ai Gemini OTEL cases fail on gen_ai.response.model after the Gemini 2.5 reroute; fixed by Kong/kong-ee #25982: https://github.com/Kong/kong-ee/actions/runs/46945729467"
+    owner: "jp.zhou@konghq.com"
+    note: "Un-skip once Kong/kong-ee #25982 is merged and the branch is rebased on it."
+    branches:
+      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
+  - name: "ai-proxy-advanced-structured-output-anthropic-4-5"
+    reason: "claude-sonnet-4-5 was retired on the Claude API on 2026-11-30, so the HTTPS CONNECT proxy case gets 404; Kong/kong-ee #25985 deletes the spec: https://github.com/Kong/kong-ee/actions/runs/46945729467"
+    owner: "jp.zhou@konghq.com"
+    note: "Remove once Kong/kong-ee #25985 is merged and the branch is rebased on it."
+    branches:
+      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
