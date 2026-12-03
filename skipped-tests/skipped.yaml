@@ -107,6 +107,7 @@ skips:
     branches:
       - "aigw-2.0.3"
       - "next/3.17.x.x" # Gemini Live returns 1008 API key not valid in the 3.17.0.0 pre-release run, attempt 4
+      - "25961/merge"
   - name: "ai-proxy-advanced-image-azure"
     reason: "Gateway bug on next/3.12.x.x only https://konghq.atlassian.net/browse/AG-1533"
     owner: "vincenzo.gasparo@konghq.com"
@@ -171,6 +172,7 @@ skips:
     branches:
       - "*aigw*release*2.2.*" # aigw-release/2.2.* and PRs such as chore/aigw-release-2.2.3-cherry-picks. aigw-next/2.2.x has the fix.
       - "aigw-2.2.3*" # tag runs: aigw-2.2.3-rc.* and aigw-2.2.3. A tag run has no head ref, so the filter matches the tag name.
+      - "25961/merge"
 
   # Failures in the 3.17.0.0 pre-release run on next/3.17.x.x:
   # https://github.com/Kong/kong-ee/actions/runs/46165322440
@@ -242,12 +244,14 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-chat-bedrock"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-chat-openai"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
@@ -300,12 +304,14 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-rag"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-restful-bedrock"
     reason: "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440. The batch tests return 403 (The security token included in the request is invalid) in the kong-ee #25961 PR run, with the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
     owner: "kally.shi@konghq.com"
@@ -356,12 +362,14 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-mcp-proxy"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-chat-azure-openai"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
@@ -380,6 +388,7 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-restful-openai"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
@@ -399,6 +408,7 @@ skips:
     branches:
       - "next/3.17.x.x"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
+      - "25961/merge"
   - name: "ai-rag-injector-acl"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
@@ -439,18 +449,21 @@ skips:
     branches:
       - "next/3.17.x.x"
       - "26016/merge"
+      - "25961/merge"
   - name: "ai-proxy-advanced-anthropic-format"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-chat-gemini-public"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-model-alias"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
@@ -469,6 +482,7 @@ skips:
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-tools-use-azure"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
@@ -519,6 +533,7 @@ skips:
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-rag-injector-filter"
     reason: "The before all hooks of the pgvector, redis and valkey cases time out after 60 s because OpenAI embeddings return 401 in the 3.17.0.0 pre-release run, attempt 4, on every G[2] job: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
@@ -534,6 +549,7 @@ skips:
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
 
   # Failures in the 3.17.0.0 pre-release run on next/3.17.x.x, attempt 5, job G[3] (timed out at 2h):
   # https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141745210682
@@ -544,24 +560,28 @@ skips:
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-guardrail-anthropic-llm-format"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-llm-as-judge"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-aws-guardrails"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-tools-use-openai"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
@@ -583,6 +603,7 @@ skips:
       - "next/3.17.x.x"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
       - "26016/merge"
+      - "25961/merge"
   - name: "ai-proxy-advanced-chat-reasoning-gemini-public"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
@@ -634,6 +655,7 @@ skips:
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "next/3.17.x.x"
+      - "25961/merge"
   - name: "ai-proxy-advanced-response"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
@@ -717,12 +739,67 @@ skips:
     note: "Un-skip after a green run with working provider credentials."
     branches:
       - "26016/merge"
+      - "25961/merge"
   - name: "ai-proxy-advanced-chat-reasoning-bedrock-openai"
     reason: "Bedrock requests fail with UnrecognizedClientException (The security token included in the request is invalid) in the kong-ee #26016 PR run: https://github.com/Kong/kong-ee/actions/runs/46825520064/job/143283074315"
     owner: "stella.hou@konghq.com"
     note: "Un-skip after a green run with working provider credentials."
     branches:
       - "26016/merge"
+      - "25961/merge"
+
+  # More failures in the kong-ee #25961 PR run (fix/llm-bedrock-env-session-token).
+  # The job has no OIDC step, so it sends the static keys of the old AWS account.
+  # Skip the specs so that #25961 can merge, and kong-ee #25962 (GitHub OIDC for AWS) can use the fix:
+  # https://github.com/Kong/kong-ee/actions/runs/47030249669
+  - name: "ai-proxy-advanced-tools-use-bedrock"
+    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817393"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
+    branches:
+      - "25961/merge"
+  - name: "ai-proxy-advanced-native-format-bedrock"
+    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817393"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
+    branches:
+      - "25961/merge"
+  - name: "ai-semantic-prompt-guard"
+    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817314"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
+    branches:
+      - "25961/merge"
+  - name: "native-format-bedrock"
+    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817314"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
+    branches:
+      - "25961/merge"
+  - name: "ai-proxy-advanced-structured-output-bedrock-anthropic"
+    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817314"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
+    branches:
+      - "25961/merge"
+  - name: "ai-proxy-advanced-bedrock-native"
+    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817309"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
+    branches:
+      - "25961/merge"
+  - name: "ai-proxy-advanced-structured-output-bedrock-nova"
+    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817309"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
+    branches:
+      - "25961/merge"
+  - name: "ai-proxy-advanced-thinking"
+    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817309"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
+    branches:
+      - "25961/merge"
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
