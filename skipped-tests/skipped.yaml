@@ -115,7 +115,6 @@ skips:
     owner: "jp.zhou@konghq.com"
     branches:
       - "aigw-2.0.3"
-      - "25961/merge"
   - name: "ai-proxy-advanced-image-azure"
     reason: "Gateway bug on next/3.12.x.x only https://konghq.atlassian.net/browse/AG-1533"
     owner: "vincenzo.gasparo@konghq.com"
@@ -178,58 +177,21 @@ skips:
     branches:
       - "*aigw*release*2.2.*" # aigw-release/2.2.* and PRs such as chore/aigw-release-2.2.3-cherry-picks. aigw-next/2.2.x has the fix.
       - "aigw-2.2.3*" # tag runs: aigw-2.2.3-rc.* and aigw-2.2.3. A tag run has no head ref, so the filter matches the tag name.
-      - "25961/merge"
 
   # Failures in the 3.17.0.0 pre-release run on next/3.17.x.x:
   # https://github.com/Kong/kong-ee/actions/runs/46165322440
-  - name: "ai-semantic-cache-api"
-    reason: "OpenAI and Azure return 401 (invalid API key and subscription key) in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. OpenAI returns 401 (Incorrect API key provided, key ending aCgA) in all four certificates-group jobs of the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. OpenAI returns 401 (Incorrect API key provided) in the certificates group of the next/3.14.x.x and next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119 (3.14), https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033 (3.13)"
-    owner: "kally.shi@konghq.com"
-    note: &pre_release_317_note "Un-skip the spec after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25904/merge"
-      - "25886/merge"
-      - "25875/merge"
-      - "25885/merge"
-      - "25874/merge"
   - name: "aws-lambda-secret-reference"
     reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. The GCP vault reference cases fail in the next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033. 16 of 18 cases return 500 on the proxy request on classic and hybrid, amd64 and arm64, in the kong-ee #26109 backport PR run: https://github.com/Kong/kong-ee/actions/runs/47261132637/attempts/4"
     owner: "kally.shi@konghq.com"
-    note: *pre_release_317_note
+    note: "Un-skip the spec after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "25904/merge"
-      - "25885/merge"
-      - "25874/merge"
       - "25941/merge"
-      - "26109/merge"
-  - name: "ai-aws-guardrails-semantic-cache"
-    reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119. The warmup request returns 500 in the kong-ee #25961 PR run, with the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. Remove 25961/merge when kong-ee #25962 is merged."
-    branches:
-      - "25886/merge"
-      - "25875/merge"
-      - "25961/merge"
-  - name: "ai-proxy-advanced-chat-bedrock-inference-profile"
-    reason: &pre_release_317_aigw_reason "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-chat-bedrock"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
   - name: "ai-proxy-advanced-native-format-gemini"
     reason: "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440. The metrics test also fails in the kong-ee #25961 PR run: response_model is gemini-3.8-flash but the request model is gemini-2.5-pro: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
     owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. Remove 25961/merge when kong-ee #25962 is merged. The eight PR merge refs below (spacewander's open non-draft PRs) are skipped because their branches predate the Gemini 2.5-flash reroute fix (master #26103, aigw-master #25982): Google serves gemini-2.5-flash as gemini-3.5-flash-lite since 2026-12-01, so response_model differs from the request model (kong-ee #26122 run 47259490357). Remove each one when that PR is rebased onto a branch with the fix, merged or closed. 21952/merge is kong-ee #21952 (a bot backport PR into aigw-master, run 47217553061): same reason, its branch lacks aigw-master #25982; remove it once that PR is rebased on aigw-master, merged or closed."
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. The eight PR merge refs below (spacewander's open non-draft PRs) are skipped because their branches predate the Gemini 2.5-flash reroute fix (master #26103, aigw-master #25982): Google serves gemini-2.5-flash as gemini-3.5-flash-lite since 2026-12-01, so response_model differs from the request model (kong-ee #26122 run 47259490357). Remove each one when that PR is rebased onto a branch with the fix, merged or closed. 21952/merge is kong-ee #21952 (a bot backport PR into aigw-master, run 47217553061): same reason, its branch lacks aigw-master #25982; remove it once that PR is rebased on aigw-master, merged or closed."
     branches:
-      - "25961/merge"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
-      - "25962/merge"
       # spacewander's open PRs, see note
       - "26125/merge"
       - "26122/merge"
@@ -241,60 +203,12 @@ skips:
       - "24901/merge"
       # kong-ee #21952, see note
       - "21952/merge"
-  - name: "ai-proxy-advanced-partials"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-rag"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-restful-bedrock"
-    reason: "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440. The batch tests return 403 (The security token included in the request is invalid) in the kong-ee #25961 PR run, with the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. Remove 25961/merge when kong-ee #25962 is merged."
-    branches:
-      - "25961/merge"
-  - name: "ai-semantic-cache-otel-metrics"
-    reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25886/merge"
-      - "25875/merge"
-  # Wave 2: the same pre-release run progressed past the first skip list and the next AI
-  # groups failed with the same provider 401s: attempt 3 of
-  # https://github.com/Kong/kong-ee/actions/runs/46165322440
-  - name: "ai-guardrail-output-mode"
-    reason: &pre_release_317_wave2_reason "Provider credentials fail in the same pre-release run (OpenAI, Azure and Anthropic return 401), attempt 3: https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141602591354"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-mcp-proxy"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-prompt-decorator"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
   - name: "ai-proxy-advanced-tools"
-    reason: *pre_release_317_wave2_reason
+    reason: "Provider credentials fail in the same pre-release run (OpenAI, Azure and Anthropic return 401), attempt 3: https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141602591354"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. The eight PR merge refs below (spacewander's open non-draft PRs) are skipped because their branches predate the Gemini 2.5-flash reroute fix (master #26103, aigw-master #25982): Google serves gemini-2.5-flash as gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail (kong-ee #26122 run 47259490357). Remove each one when that PR is rebased onto a branch with the fix, merged or closed. 21952/merge is kong-ee #21952 (a bot backport PR into aigw-master, run 47217553061): same reason, its branch lacks aigw-master #25982; remove it once that PR is rebased on aigw-master, merged or closed."
     branches:
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
-      - "25961/merge"
-      - "25962/merge"
       # spacewander's open PRs, see note
       - "26125/merge"
       - "26122/merge"
@@ -306,145 +220,12 @@ skips:
       - "24901/merge"
       # kong-ee #21952, see note
       - "21952/merge"
-  - name: "ai-aws-guardrails-otel-metrics"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-anthropic-format"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-chat-gemini-public"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-      - "25962/merge"
-  - name: "ai-proxy-advanced-realtime-native-format"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-semantic-cache-partials"
-    reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25886/merge"
-      - "25875/merge"
-  - name: "ai-semantic-cache-embeddings"
-    reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.14.x.x with working OpenAI credentials."
-    branches:
-      - "25886/merge"
-      - "25875/merge"
-
-  # Failures that stay red after the retry in the 3.17.0.0 pre-release run, attempt 4:
-  # https://github.com/Kong/kong-ee/actions/runs/46165322440
-  # The ai-proxy-advanced-realtime-reasoning entry above also lists next/3.17.x.x for this run.
-  - name: "ai-proxy-advanced-emb-native-format"
-    reason: "The before all hook fails with Google GenAI 401 API key not valid on the gemini-vertex case in the 3.17.0.0 pre-release run, attempt 4, on every G[2] job: https://github.com/Kong/kong-ee/actions/runs/46165322440"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  # Failure in the 3.17.0.0 pre-release run on next/3.17.x.x, attempt 6, G[3] jobs:
-  # https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141825441134
-  # https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141825442006
-  - name: "ai-proxy-advanced-emb"
-    reason: "The before all hook fails with Google GenAI 401 API key not valid in the 3.17.0.0 pre-release run, attempt 6, job G[3], also after the retry: https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141825441134 and https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141825442006"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-
-  # Failures in the 3.17.0.0 pre-release run on next/3.17.x.x, attempt 5, job G[3] (timed out at 2h):
-  # https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141745210682
-  # Only specs that ran and failed before the timeout are listed; later runs may show more.
-  - name: "ai-guardrail-openai-llm-format-chat"
-    reason: &pre_release_317_a5_reason "Fails in the 3.17.0.0 pre-release run, attempt 5, job G[3]: provider 401 (invalid API key for OpenAI, Anthropic, Gemini or Azure, also behind the guardrail suites), 60 s hook timeouts and a Converting circular structure to JSON error in some cases: https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141745210682"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-guardrail-anthropic-llm-format"
-    reason: *pre_release_317_a5_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-llm-as-judge"
-    reason: *pre_release_317_a5_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-aws-guardrails"
-    reason: *pre_release_317_a5_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
   - name: "ai-proxy-advanced-gemini-native"
-    reason: *pre_release_317_a5_reason
+    reason: "Fails in the 3.17.0.0 pre-release run, attempt 5, job G[3]: provider 401 (invalid API key for OpenAI, Anthropic, Gemini or Azure, also behind the guardrail suites), 60 s hook timeouts and a Converting circular structure to JSON error in some cases: https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141745210682"
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
-      - "25961/merge"
-      - "25962/merge"
-  - name: "ai-proxy-anthropic-count-tokens"
-    reason: *pre_release_317_a5_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25961/merge"
-
-  # Failures in the 3.14.0.21 release pick PR run (PR #25904, release/3.14.0.21),
-  # consistent on amd64 and arm64 and across both run attempts:
-  # https://github.com/Kong/kong-ee/actions/runs/46345650215
-  - name: "metering-and-billing"
-    reason: "The real AI Proxy request fails with mistral 401 Invalid API Key in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after the mistral credentials work again."
-    branches:
-      - "25904/merge"
-
-  # Failures in the kong-ee #25961 PR run (fix/llm-bedrock-env-session-token).
-  # The job has no OIDC step, so it sends the static keys of the old AWS account.
-  # Skip the specs so that #25961 can merge, and kong-ee #25962 (GitHub OIDC for AWS) can use the fix:
-  # https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375
-  - name: "ai-rag-injector-partials"
-    reason: "Admin API ingest and lookup return 500, and the proxy request returns Bedrock 403, in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-  - name: "ai-semantic-prompt-guard-partials"
-    reason: "Requests return 500: 'embeddings' missing from the Bedrock response body, in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-bedrock-missing-model"
-    reason: "Bedrock returns 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-
-  # Failures left on Kong/kong-ee PR #26029 (AWS OIDC / Bedrock migration, head branch
-  # tests/ci-aws-oidc-bedrock-sandbox-gateway2) that the PR does not cause. They are fixed by
-  # Kong/kong-ee #25982 (Gemini 3.8 model keys, AG-2471) and #25985 (drop Claude Sonnet 4.5, AG-2604).
-  # Run: https://github.com/Kong/kong-ee/actions/runs/46945729467
-  # The skip matches the PR head branch (GITHUB_HEAD_REF). Remove it once #25982 and #25985 are merged.
   - name: "ai-proxy-advanced-model-alias-native"
     reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so response.modelVersion no longer contains the requested model; fixed by Kong/kong-ee #25982: https://github.com/Kong/kong-ee/actions/runs/46945729467"
     owner: "jp.zhou@konghq.com"
@@ -463,86 +244,6 @@ skips:
     note: "Remove once Kong/kong-ee #25985 is merged and the branch is rebased on it."
     branches:
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
-
-
-  # Failures in the kong-ee #26016 PR run (backport-24215-to-next/3.16.x.x-v2).
-  # Bedrock requests fail with UnrecognizedClientException (The security token included in
-  # the request is invalid), the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/46825520064/job/143283074315
-  - name: "ai-proxy-advanced-chat-reasoning-bedrock"
-    reason: "Bedrock requests fail with UnrecognizedClientException (The security token included in the request is invalid) in the kong-ee #26016 PR run: https://github.com/Kong/kong-ee/actions/runs/46825520064/job/143283074315"
-    owner: "stella.hou@konghq.com"
-    note: "Un-skip after a green run with working provider credentials."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-chat-reasoning-bedrock-openai"
-    reason: "Bedrock requests fail with UnrecognizedClientException (The security token included in the request is invalid) in the kong-ee #26016 PR run: https://github.com/Kong/kong-ee/actions/runs/46825520064/job/143283074315"
-    owner: "stella.hou@konghq.com"
-    note: "Un-skip after a green run with working provider credentials."
-    branches:
-      - "25961/merge"
-
-  # More failures in the kong-ee #25961 PR run (fix/llm-bedrock-env-session-token).
-  # The job has no OIDC step, so it sends the static keys of the old AWS account.
-  # Skip the specs so that #25961 can merge, and kong-ee #25962 (GitHub OIDC for AWS) can use the fix:
-  # https://github.com/Kong/kong-ee/actions/runs/47030249669
-  - name: "ai-proxy-advanced-tools-use-bedrock"
-    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817393"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-native-format-bedrock"
-    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817393"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-  - name: "ai-semantic-prompt-guard"
-    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817314"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-  - name: "native-format-bedrock"
-    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817314"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-structured-output-bedrock-anthropic"
-    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817314"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-bedrock-native"
-    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817309"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-structured-output-bedrock-nova"
-    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817309"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-  - name: "ai-proxy-advanced-thinking"
-    reason: "Bedrock requests return 403 and UnrecognizedClientException (security token invalid) in the kong-ee #25961 PR run. The job sends the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144065817309"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after kong-ee #25962 is merged and the AWS sandbox account runs green. Remove 25961/merge then."
-    branches:
-      - "25961/merge"
-
-  # Failure in the kong-ee #25962 PR run (base master): Google reroutes gemini-2.5-flash to
-  # gemini-3.5-flash-lite since 2026-12-01. Kong/kong-ee #26103 fixes the master specs.
-  # The other four Gemini specs of that run already have entries above, with 25962/merge added.
-  - name: "ai-otel"
-    reason: "Gemini OTEL cases fail on gen_ai.response.model: Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
-    branches:
-      - "25962/merge"
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
