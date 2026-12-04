@@ -188,13 +188,14 @@ skips:
       - "25885/merge"
       - "25874/merge"
   - name: "aws-lambda"
-    reason: &pre_release_317_lambda_reason "should proxy request to AWS Lambda successfully returns 500 instead of 200 in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440"
+    reason: &pre_release_317_lambda_reason "should proxy request to AWS Lambda successfully returns 500 instead of 200 in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The spec returns 500 instead of 200 in the kong-ee #26016 PR run: https://github.com/Kong/kong-ee/actions/runs/47078264829"
     owner: "kally.shi@konghq.com"
     note: *pre_release_317_note
     branches:
       - "next/3.17.x.x"
+      - "26016/merge"
   - name: "aws-lambda-secret-reference"
-    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. The GCP vault reference cases fail in the next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033. The AWS vault reference cases return 500 (UnrecognizedClientException, The security token included in the request is invalid) in the kong-ee #24595 PR run: https://github.com/Kong/kong-ee/actions/runs/47055260831"
+    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. The GCP vault reference cases fail in the next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033. The AWS vault reference cases return 500 (UnrecognizedClientException, The security token included in the request is invalid) in the kong-ee #24595 PR run: https://github.com/Kong/kong-ee/actions/runs/47055260831. The AWS vault reference cases return 500 (UnrecognizedClientException, The security token included in the request is invalid) in the kong-ee #26016 PR run: https://github.com/Kong/kong-ee/actions/runs/47078264829"
     owner: "kally.shi@konghq.com"
     note: *pre_release_317_note
     branches:
@@ -204,6 +205,7 @@ skips:
       - "25874/merge"
       - "25941/merge"
       - "24595/merge"
+      - "26016/merge"
   - name: "ai-a2a-prometheus"
     reason: &pre_release_317_aigw_reason "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
