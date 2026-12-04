@@ -303,12 +303,21 @@ skips:
   - name: "ai-proxy-advanced-native-format-gemini"
     reason: "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440. The metrics test also fails in the kong-ee #25961 PR run: response_model is gemini-3.8-flash but the request model is gemini-2.5-pro: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
     owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. Remove 25961/merge when kong-ee #25962 is merged."
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. Remove 25961/merge when kong-ee #25962 is merged. The eight PR merge refs below (spacewander's open non-draft PRs) are skipped because their branches predate the Gemini 2.5-flash reroute fix (master #26103, aigw-master #25982): Google serves gemini-2.5-flash as gemini-3.5-flash-lite since 2026-12-01, so response_model differs from the request model (kong-ee #26122 run 47259490357). Remove each one when that PR is rebased onto a branch with the fix, merged or closed."
     branches:
       - "next/3.17.x.x"
       - "25961/merge"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
       - "25962/merge"
+      # spacewander's open PRs, see note
+      - "26125/merge"
+      - "26122/merge"
+      - "25957/merge"
+      - "25834/merge"
+      - "25822/merge"
+      - "25740/merge"
+      - "25545/merge"
+      - "24901/merge"
   - name: "ai-proxy-advanced-partials"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
@@ -415,12 +424,21 @@ skips:
   - name: "ai-proxy-advanced-tools"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
+    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. The eight PR merge refs below (spacewander's open non-draft PRs) are skipped because their branches predate the Gemini 2.5-flash reroute fix (master #26103, aigw-master #25982): Google serves gemini-2.5-flash as gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail (kong-ee #26122 run 47259490357). Remove each one when that PR is rebased onto a branch with the fix, merged or closed."
     branches:
       - "next/3.17.x.x"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
       - "25961/merge"
       - "25962/merge"
+      # spacewander's open PRs, see note
+      - "26125/merge"
+      - "26122/merge"
+      - "25957/merge"
+      - "25834/merge"
+      - "25822/merge"
+      - "25740/merge"
+      - "25545/merge"
+      - "24901/merge"
   - name: "ai-rag-injector-acl"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
