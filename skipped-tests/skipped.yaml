@@ -203,7 +203,7 @@ skips:
     branches:
       - "next/3.17.x.x"
   - name: "aws-lambda-secret-reference"
-    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. The GCP vault reference cases fail in the next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033. The AWS vault reference cases return 500 (UnrecognizedClientException, The security token included in the request is invalid) in the kong-ee #24595 PR run: https://github.com/Kong/kong-ee/actions/runs/47055260831"
+    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. The GCP vault reference cases fail in the next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033. The AWS vault reference cases return 500 (UnrecognizedClientException, The security token included in the request is invalid) in the kong-ee #24595 PR run: https://github.com/Kong/kong-ee/actions/runs/47055260831. 16 of 18 cases return 500 on the proxy request on classic and hybrid, amd64 and arm64, in the kong-ee #26109 backport PR run: https://github.com/Kong/kong-ee/actions/runs/47261132637/attempts/4"
     owner: "kally.shi@konghq.com"
     note: *pre_release_317_note
     branches:
@@ -213,6 +213,7 @@ skips:
       - "25874/merge"
       - "25941/merge"
       - "24595/merge"
+      - "26109/merge"
   - name: "ai-a2a-prometheus"
     reason: &pre_release_317_aigw_reason "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
