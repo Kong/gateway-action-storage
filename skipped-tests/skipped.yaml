@@ -801,6 +801,41 @@ skips:
     branches:
       - "25961/merge"
 
+  # Failures in the kong-ee #25962 PR run (tests/ci-aws-oidc-sandbox-gateway2, base master).
+  # Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01. Kong/kong-ee #26103
+  # moves the master specs to the Gemini 3.8 keys. Remove these entries once #26103 is merged.
+  # Run: https://github.com/Kong/kong-ee/actions/runs/47209908530
+  - name: "ai-proxy-advanced-tools"
+    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
+    branches:
+      - "25962/merge"
+  - name: "ai-proxy-advanced-gemini-native"
+    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
+    branches:
+      - "25962/merge"
+  - name: "ai-proxy-advanced-native-format-gemini"
+    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
+    branches:
+      - "25962/merge"
+  - name: "ai-proxy-advanced-chat-gemini-public"
+    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
+    branches:
+      - "25962/merge"
+  - name: "ai-otel"
+    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
+    owner: "kally.shi@konghq.com"
+    note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
+    branches:
+      - "25962/merge"
+
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
   - "kally-tests"
