@@ -180,18 +180,11 @@ skips:
 
   # Failures in the 3.17.0.0 pre-release run on next/3.17.x.x:
   # https://github.com/Kong/kong-ee/actions/runs/46165322440
-  - name: "aws-lambda-secret-reference"
-    reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. The GCP vault reference cases fail in the next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033. 16 of 18 cases return 500 on the proxy request on classic and hybrid, amd64 and arm64, in the kong-ee #26109 backport PR run: https://github.com/Kong/kong-ee/actions/runs/47261132637/attempts/4"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip the spec after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "25941/merge"
   - name: "ai-proxy-advanced-native-format-gemini"
     reason: "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440. The metrics test also fails in the kong-ee #25961 PR run: response_model is gemini-3.8-flash but the request model is gemini-2.5-pro: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. The eight PR merge refs below (spacewander's open non-draft PRs) are skipped because their branches predate the Gemini 2.5-flash reroute fix (master #26103, aigw-master #25982): Google serves gemini-2.5-flash as gemini-3.5-flash-lite since 2026-12-01, so response_model differs from the request model (kong-ee #26122 run 47259490357). Remove each one when that PR is rebased onto a branch with the fix, merged or closed. 21952/merge is kong-ee #21952 (a bot backport PR into aigw-master, run 47217553061): same reason, its branch lacks aigw-master #25982; remove it once that PR is rebased on aigw-master, merged or closed."
     branches:
-      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
       # spacewander's open PRs, see note
       - "26125/merge"
       - "26122/merge"
@@ -208,7 +201,6 @@ skips:
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. The eight PR merge refs below (spacewander's open non-draft PRs) are skipped because their branches predate the Gemini 2.5-flash reroute fix (master #26103, aigw-master #25982): Google serves gemini-2.5-flash as gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail (kong-ee #26122 run 47259490357). Remove each one when that PR is rebased onto a branch with the fix, merged or closed. 21952/merge is kong-ee #21952 (a bot backport PR into aigw-master, run 47217553061): same reason, its branch lacks aigw-master #25982; remove it once that PR is rebased on aigw-master, merged or closed."
     branches:
-      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
       # spacewander's open PRs, see note
       - "26125/merge"
       - "26122/merge"
@@ -220,30 +212,6 @@ skips:
       - "24901/merge"
       # kong-ee #21952, see note
       - "21952/merge"
-  - name: "ai-proxy-advanced-gemini-native"
-    reason: "Fails in the 3.17.0.0 pre-release run, attempt 5, job G[3]: provider 401 (invalid API key for OpenAI, Anthropic, Gemini or Azure, also behind the guardrail suites), 60 s hook timeouts and a Converting circular structure to JSON error in some cases: https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141745210682"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
-  - name: "ai-proxy-advanced-model-alias-native"
-    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so response.modelVersion no longer contains the requested model; fixed by Kong/kong-ee #25982: https://github.com/Kong/kong-ee/actions/runs/46945729467"
-    owner: "jp.zhou@konghq.com"
-    note: "Un-skip once Kong/kong-ee #25982 is merged and the branch is rebased on it."
-    branches:
-      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
-  - name: "ai-otel-openllmetry"
-    reason: "The @ai Gemini OTEL cases fail on gen_ai.response.model after the Gemini 2.5 reroute; fixed by Kong/kong-ee #25982: https://github.com/Kong/kong-ee/actions/runs/46945729467"
-    owner: "jp.zhou@konghq.com"
-    note: "Un-skip once Kong/kong-ee #25982 is merged and the branch is rebased on it."
-    branches:
-      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
-  - name: "ai-proxy-advanced-structured-output-anthropic-4-5"
-    reason: "claude-sonnet-4-5 was retired on the Claude API on 2026-11-30, so the HTTPS CONNECT proxy case gets 404; Kong/kong-ee #25985 deletes the spec: https://github.com/Kong/kong-ee/actions/runs/46945729467"
-    owner: "jp.zhou@konghq.com"
-    note: "Remove once Kong/kong-ee #25985 is merged and the branch is rebased on it."
-    branches:
-      - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
