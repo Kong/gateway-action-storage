@@ -298,6 +298,7 @@ skips:
       - "next/3.17.x.x"
       - "25961/merge"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
+      - "25962/merge"
   - name: "ai-proxy-advanced-partials"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
@@ -409,6 +410,7 @@ skips:
       - "next/3.17.x.x"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
       - "25961/merge"
+      - "25962/merge"
   - name: "ai-rag-injector-acl"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
@@ -464,6 +466,7 @@ skips:
     branches:
       - "next/3.17.x.x"
       - "25961/merge"
+      - "25962/merge"
   - name: "ai-proxy-advanced-model-alias"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
@@ -604,6 +607,7 @@ skips:
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
       - "26016/merge"
       - "25961/merge"
+      - "25962/merge"
   - name: "ai-proxy-advanced-chat-reasoning-gemini-public"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
@@ -801,36 +805,11 @@ skips:
     branches:
       - "25961/merge"
 
-  # Failures in the kong-ee #25962 PR run (tests/ci-aws-oidc-sandbox-gateway2, base master).
-  # Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01. Kong/kong-ee #26103
-  # moves the master specs to the Gemini 3.8 keys. Remove these entries once #26103 is merged.
-  # Run: https://github.com/Kong/kong-ee/actions/runs/47209908530
-  - name: "ai-proxy-advanced-tools"
-    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
-    branches:
-      - "25962/merge"
-  - name: "ai-proxy-advanced-gemini-native"
-    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
-    branches:
-      - "25962/merge"
-  - name: "ai-proxy-advanced-native-format-gemini"
-    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
-    branches:
-      - "25962/merge"
-  - name: "ai-proxy-advanced-chat-gemini-public"
-    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
-    branches:
-      - "25962/merge"
+  # Failure in the kong-ee #25962 PR run (base master): Google reroutes gemini-2.5-flash to
+  # gemini-3.5-flash-lite since 2026-12-01. Kong/kong-ee #26103 fixes the master specs.
+  # The other four Gemini specs of that run already have entries above, with 25962/merge added.
   - name: "ai-otel"
-    reason: "Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
+    reason: "Gemini OTEL cases fail on gen_ai.response.model: Google reroutes gemini-2.5-flash to gemini-3.5-flash-lite since 2026-12-01; fixed by Kong/kong-ee #26103: https://github.com/Kong/kong-ee/actions/runs/47209908530"
     owner: "kally.shi@konghq.com"
     note: "Un-skip once Kong/kong-ee #26103 is merged and the branch is rebased on it. Remove 25962/merge then."
     branches:
