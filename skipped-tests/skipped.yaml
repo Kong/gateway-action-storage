@@ -115,7 +115,6 @@ skips:
     owner: "jp.zhou@konghq.com"
     branches:
       - "aigw-2.0.3"
-      - "next/3.17.x.x" # Gemini Live returns 1008 API key not valid in the 3.17.0.0 pre-release run, attempt 4
       - "25961/merge"
   - name: "ai-proxy-advanced-image-azure"
     reason: "Gateway bug on next/3.12.x.x only https://konghq.atlassian.net/browse/AG-1533"
@@ -137,7 +136,6 @@ skips:
       - "release/3.14.*"
       - "next/3.14.*"
       - "release/3.14.0.18^" # PRs into release/3.14.0.18, matched by PR base ref (kong-ee #25269)
-      - "next/3.17.x.x" # provider credential 401s in the 3.17.0.0 pre-release run (attempt 5)
   # The guardrail suites from before kong-ee #24163 still run on these branches; the other three
   # entries below reuse this entry's reason, note and branches. The next/3.17.x.x entry is new:
   # the Azure content-safety credentials 401 in the 3.17.0.0 pre-release run, attempt 3
@@ -158,7 +156,6 @@ skips:
       - "release/3.1*" # every 3.x release, also the mirrored 3.14.0.18+ and 3.15.0.8+; next/3.14-3.16.x.x and PRs into releases still run the specs
       - "release/3.13.0.14^" # PRs into release/3.13.0.14, matched by PR base ref (kong-ee #25393)
       - "release/3.16.0.4^" # PRs into release/3.16.0.4, matched by PR base ref (kong-ee #25394)
-      - "next/3.17.x.x" # provider credential 401s in the 3.17.0.0 pre-release run (attempt 3)
   - name: "ai-azure-content-safety-custom-guardrail"
     reason: *pre_24163_guardrails_reason
     owner: "vincenzo.gasparo@konghq.com"
@@ -190,122 +187,60 @@ skips:
     owner: "kally.shi@konghq.com"
     note: &pre_release_317_note "Un-skip the spec after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25904/merge"
       - "25886/merge"
       - "25875/merge"
       - "25885/merge"
       - "25874/merge"
-  - name: "aws-lambda"
-    reason: &pre_release_317_lambda_reason "should proxy request to AWS Lambda successfully returns 500 instead of 200 in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440"
-    owner: "kally.shi@konghq.com"
-    note: *pre_release_317_note
-    branches:
-      - "next/3.17.x.x"
   - name: "aws-lambda-secret-reference"
     reason: "Every HashiCorp Vault secret reference case returns 500 from the Admin API in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/46165322440. The GCP vault reference cases return 500 on the proxy request on amd64 and arm64 in the 3.14.0.21 release pick PR run: https://github.com/Kong/kong-ee/actions/runs/46345650215. The GCP vault reference cases fail in the next/3.13.x.x backport PR runs: https://github.com/Kong/kong-ee/actions/runs/46043736256 and https://github.com/Kong/kong-ee/actions/runs/46043751033. The AWS vault reference cases return 500 (UnrecognizedClientException, The security token included in the request is invalid) in the kong-ee #24595 PR run: https://github.com/Kong/kong-ee/actions/runs/47055260831. 16 of 18 cases return 500 on the proxy request on classic and hybrid, amd64 and arm64, in the kong-ee #26109 backport PR run: https://github.com/Kong/kong-ee/actions/runs/47261132637/attempts/4"
     owner: "kally.shi@konghq.com"
     note: *pre_release_317_note
     branches:
-      - "next/3.17.x.x"
       - "25904/merge"
       - "25885/merge"
       - "25874/merge"
       - "25941/merge"
       - "24595/merge"
       - "26109/merge"
-  - name: "ai-a2a-prometheus"
-    reason: &pre_release_317_aigw_reason "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-a2a-proxy-logging"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-aws-guardrails-semantic-cache"
     reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119. The warmup request returns 500 in the kong-ee #25961 PR run, with the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375. The warmup request returns 500 with the same AWS error in the kong-ee #26016 PR run: https://github.com/Kong/kong-ee/actions/runs/46825520064/job/143283074315"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. Remove 25961/merge when kong-ee #25962 is merged."
     branches:
-      - "next/3.17.x.x"
       - "25886/merge"
       - "25875/merge"
       - "25961/merge"
       - "26016/merge"
-  - name: "ai-otel-metrics"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-proxy-advanced-audio"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-proxy-advanced-chat-bedrock-inference-profile"
-    reason: *pre_release_317_aigw_reason
+    reason: &pre_release_317_aigw_reason "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
   - name: "ai-proxy-advanced-chat-bedrock"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
   - name: "ai-proxy-advanced-chat-openai"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
-  - name: "ai-proxy-advanced-chat-reasoning-anthropic-no-effort-thinking"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-proxy-advanced-chat-reasoning-azure-openai"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-proxy-advanced-cohere-native-rerank"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-proxy-advanced-lb"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
-  - name: "ai-proxy-advanced-native-format-anthropic"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-proxy-advanced-native-format-gemini"
     reason: "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440. The metrics test also fails in the kong-ee #25961 PR run: response_model is gemini-3.8-flash but the request model is gemini-2.5-pro: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. Remove 25961/merge when kong-ee #25962 is merged. The eight PR merge refs below (spacewander's open non-draft PRs) are skipped because their branches predate the Gemini 2.5-flash reroute fix (master #26103, aigw-master #25982): Google serves gemini-2.5-flash as gemini-3.5-flash-lite since 2026-12-01, so response_model differs from the request model (kong-ee #26122 run 47259490357). Remove each one when that PR is rebased onto a branch with the fix, merged or closed."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
       - "25962/merge"
@@ -323,110 +258,59 @@ skips:
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
   - name: "ai-proxy-advanced-rag"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
   - name: "ai-proxy-advanced-restful-bedrock"
     reason: "AI provider upstreams fail in the 3.17.0.0 pre-release run: OpenAI 401, Bedrock 403, and A2A timeouts: https://github.com/Kong/kong-ee/actions/runs/46165322440. The batch tests return 403 (The security token included in the request is invalid) in the kong-ee #25961 PR run, with the static keys of the old AWS account: https://github.com/Kong/kong-ee/actions/runs/47030249669/job/144006260375"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. Remove 25961/merge when kong-ee #25962 is merged."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
       - "26016/merge"
-  - name: "ai-proxy-advanced-structured-output-azure-openai"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-proxy-advanced-structured-output-openai"
-    reason: *pre_release_317_aigw_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-rag-injector-proxy-otel-metrics"
     reason: *pre_release_317_aigw_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
   - name: "ai-semantic-cache-otel-metrics"
     reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25886/merge"
       - "25875/merge"
   # Wave 2: the same pre-release run progressed past the first skip list and the next AI
   # groups failed with the same provider 401s: attempt 3 of
   # https://github.com/Kong/kong-ee/actions/runs/46165322440
-  - name: "ai-a2a-proxy"
+  - name: "ai-guardrail-output-mode"
     reason: &pre_release_317_wave2_reason "Provider credentials fail in the same pre-release run (OpenAI, Azure and Anthropic return 401), attempt 3: https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141602591354"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
-  - name: "ai-guardrail-output-mode"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
       - "25961/merge"
   - name: "ai-mcp-proxy"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
-  - name: "ai-proxy-advanced-chat-azure-openai"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-proxy-advanced-huggingface-native"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-proxy-advanced-prompt-decorator"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
-  - name: "ai-proxy-advanced-restful-openai"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-proxy-advanced-restful-xai"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-proxy-advanced-tools"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials. The eight PR merge refs below (spacewander's open non-draft PRs) are skipped because their branches predate the Gemini 2.5-flash reroute fix (master #26103, aigw-master #25982): Google serves gemini-2.5-flash as gemini-3.5-flash-lite since 2026-12-01, so the response model assertions fail (kong-ee #26122 run 47259490357). Remove each one when that PR is rebased onto a branch with the fix, merged or closed."
     branches:
-      - "next/3.17.x.x"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
       - "25961/merge"
       - "25962/merge"
@@ -439,45 +323,29 @@ skips:
       - "25740/merge"
       - "25545/merge"
       - "24901/merge"
-  - name: "ai-rag-injector-acl"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-rag-injector-proxy"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
-  - name: "ai-request-transformer-capture-groups"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-request-transformer-partials"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
   - name: "ai-a2a-opentelemetry-metrics"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
   - name: "ai-aws-guardrails-otel-metrics"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
       - "25961/merge"
   - name: "ai-proxy-advanced-anthropic-format"
@@ -485,47 +353,25 @@ skips:
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
   - name: "ai-proxy-advanced-chat-gemini-public"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
       - "25962/merge"
-  - name: "ai-proxy-advanced-model-alias"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-proxy-advanced-native-format-cohere"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-proxy-advanced-realtime-native-format"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
-  - name: "ai-proxy-advanced-tools-use-azure"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-semantic-cache-partials"
     reason: "OpenAI embeddings fail in the next/3.14.x.x backport PR runs (kong-ee #25886 and #25875): https://github.com/Kong/kong-ee/actions/runs/46043762758 and https://github.com/Kong/kong-ee/actions/runs/46043779119"
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25886/merge"
       - "25875/merge"
   - name: "ai-semantic-cache-embeddings"
@@ -535,24 +381,11 @@ skips:
     branches:
       - "25886/merge"
       - "25875/merge"
-  - name: "ai-semantic-response-guard"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "native-format-anthropic"
-    reason: *pre_release_317_wave2_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "native-format-openai"
     reason: *pre_release_317_wave2_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip these AI specs after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
 
   # Failures that stay red after the retry in the 3.17.0.0 pre-release run, attempt 4:
@@ -563,14 +396,7 @@ skips:
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
-  - name: "ai-rag-injector-filter"
-    reason: "The before all hooks of the pgvector, redis and valkey cases time out after 60 s because OpenAI embeddings return 401 in the 3.17.0.0 pre-release run, attempt 4, on every G[2] job: https://github.com/Kong/kong-ee/actions/runs/46165322440"
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   # Failure in the 3.17.0.0 pre-release run on next/3.17.x.x, attempt 6, G[3] jobs:
   # https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141825441134
   # https://github.com/Kong/kong-ee/actions/runs/46165322440/job/141825442006
@@ -579,7 +405,6 @@ skips:
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
 
   # Failures in the 3.17.0.0 pre-release run on next/3.17.x.x, attempt 5, job G[3] (timed out at 2h):
@@ -590,48 +415,36 @@ skips:
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
   - name: "ai-guardrail-anthropic-llm-format"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
   - name: "ai-llm-as-judge"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
   - name: "ai-aws-guardrails"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
   - name: "ai-proxy-advanced-tools-use-openai"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
-  - name: "ai-rate-limiting-advanced"
-    reason: *pre_release_317_a5_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-proxy-advanced-gemini-native"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "tests/ci-aws-oidc-bedrock-sandbox-gateway2"
       - "26016/merge"
       - "25961/merge"
@@ -641,65 +454,30 @@ skips:
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
   - name: "ai-proxy-advanced-restful-gemini"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
-  - name: "ai-proxy-advanced-restful-anthropic"
-    reason: *pre_release_317_a5_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-proxy-advanced-dynamic-pricing"
-    reason: *pre_release_317_a5_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-proxy-advanced-chat-openai-o-family"
-    reason: *pre_release_317_a5_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
-  - name: "ai-proxy-advanced-chat-anthropic"
-    reason: *pre_release_317_a5_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-guardrail-stop-on-error"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
   - name: "ai-proxy-anthropic-count-tokens"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "25961/merge"
-  - name: "ai-proxy-advanced-response"
-    reason: *pre_release_317_a5_reason
-    owner: "kally.shi@konghq.com"
-    note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
-    branches:
-      - "next/3.17.x.x"
   - name: "ai-proxy-advanced-chat-reasoning-openai"
     reason: *pre_release_317_a5_reason
     owner: "kally.shi@konghq.com"
     note: "Un-skip after a green run on next/3.17.x.x with working provider credentials."
     branches:
-      - "next/3.17.x.x"
       - "26016/merge"
 
   # Failures in the 3.14.0.21 release pick PR run (PR #25904, release/3.14.0.21),
