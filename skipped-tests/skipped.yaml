@@ -220,3 +220,6 @@ skips:
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
   - "kally-tests"
+  # remove when #26149 is merged in kong-ee
+  - "AG-2651-togetherai-stream-usage-null"
+  - "26149/merge"
