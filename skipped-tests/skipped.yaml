@@ -90,6 +90,15 @@ skips_all_branches:
     reason: "Flaky test: the CI runner OOM-kills the test process at the spec teardown (exit 137) when the 3-node Postgres cluster, Kong and the reload of the env restore meet the runner memory limit. 17 of 20 matrix legs hit in the 3.17.0.0 pre-release run: https://github.com/Kong/kong-ee/actions/runs/45478272499"
     owner: "alec.mestroni@konghq.com"
     note: "un-skip once the teardown of the spec stops exceeding the runner memory; arm64 single-spec legs are the most marginal"
+  - name: "ai-proxy-advanced-gemini-native"
+    reason: "it already fixed in aigw-master branch with the pr: https://github.com/Kong/kong-ee/pull/25982, developer don't want to do the rebase"
+    owner: "zhaokun.li@konghq.com"
+  - name: "ai-proxy-advanced-model-alias-native"
+    reason: "it already fixed in aigw-master branch with the pr: https://github.com/Kong/kong-ee/pull/25982, developer don't want to do the rebase"
+    owner: "zhaokun.li@konghq.com"
+  - name: "ai-proxy-advanced-structured-output-anthropic-4-5"
+    reason: "it already fixed in aigw-master branch with the pr: https://github.com/Kong/kong-ee/pull/25982, developer don't want to do the rebase"
+    owner: "zhaokun.li@konghq.com"
     
 # Set include_descendants: true for frozen or slow-moving branches.
 # A new commit on a listed branch stops skipping existing descendants until
