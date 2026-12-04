@@ -102,7 +102,7 @@ skips_all_branches:
   - name: "ai-proxy-advanced-kfc-togetherai-chat"
     reason: "STREAMING response metrics NO OPTS fails: the last data frame carries a usage property although the request does not set stream_options.include_usage (AssertionError: Last data frame should not have usage property)"
     owner: "vincenzo.gasparo@konghq.com"
-    note: "The spec only exists on aigw-master and its descendants. Un-skip once the usage frame without stream_options is understood (Together upstream change or KFC re-encoding)."
+    note: "KFC bug: TogetherAI now sends usage: null and KFC does not remove it without include_usage. Un-skip once https://github.com/Kong/kfc/pull/150 is merged and the KFC pin in kong-ee aigw-master includes it."
 
 # Set include_descendants: true for frozen or slow-moving branches.
 # A new commit on a listed branch stops skipping existing descendants until
