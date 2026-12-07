@@ -220,6 +220,12 @@ skips:
       - "24901/merge"
       # kong-ee #21952, see note
       - "21952/merge"
+  - name: "ai-semantic-cache-llm-format"
+    reason: "Test Issue, backport pr need merge https://github.com/Kong/kong-ee/pull/26223 due to Bedrock Claude now returns a thinking block first"
+    owner: "zhaokun.li@konghq.com"
+    note: "Un-skip this AI spec after backport pr https://github.com/Kong/kong-ee/pull/26223 has been merged."
+    branches:
+      - "aigw-2.2.4-rc.1"
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
