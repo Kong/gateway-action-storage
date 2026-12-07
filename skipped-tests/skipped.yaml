@@ -113,6 +113,9 @@ skips_all_branches:
   - name: "ai-proxy-advanced-structured-output-kimi"
     reason: "kimi return 429 error and need to wait for kimi budget back."
     owner: "zhaokun.li@konghq.com"
+  - name: "pg-multi-host-config"
+    reason: "Flaky test, failed in weekly run and release run"
+    owner: "alec.mestroni@konghq.com"
 
 # Set include_descendants: true for frozen or slow-moving branches.
 # A new commit on a listed branch stops skipping existing descendants until
