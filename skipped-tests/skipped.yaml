@@ -108,7 +108,10 @@ skips_all_branches:
     owner: "alec.mestroni@konghq.com"
     note: "A rewritten row (skips the scenario in hybrid, synchronizes on /status/ready instead of the DP's proxy response) exists on the unmerged branch kanzi/kag-10045-ro-readiness-master, commit ae1d02e4bdf. Un-skip once that fix, or an equivalent one, lands on master and is backported. Refs KAG-10045."
   - name: "ai-proxy-advanced-tools-use-kimi"
-    reason: "kimi return 409 error and need to wait for kimi budget back"
+    reason: "kimi return 429 error and need to wait for kimi budget back."
+    owner: "zhaokun.li@konghq.com"
+  - name: "ai-proxy-advanced-structured-output-kimi"
+    reason: "kimi return 429 error and need to wait for kimi budget back."
     owner: "zhaokun.li@konghq.com"
 
 # Set include_descendants: true for frozen or slow-moving branches.
