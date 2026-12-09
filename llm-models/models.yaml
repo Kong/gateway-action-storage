@@ -256,5 +256,5 @@ branches:
     owner: "liangwen.chen@konghq.com"
     note: "Temporary. Remove this entry when the AG-2166 validation ends."
     models:
-      "mistral.chat.large": "mistral-large-4"
-      "mistral.chat.medium": "mistral-large-4"
+      "mistral.chat.large": "mistral-large-4-0"
+      "mistral.chat.medium": "mistral-large-4-0"
