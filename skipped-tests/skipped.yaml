@@ -233,12 +233,13 @@ skips:
     branches:
       - "aigw-2.2.4-rc.1"
   - name: "ai-proxy-advanced-structured-output-gemini-vertex-claude"
-    reason: "Vertex retired Claude Sonnet 4.5 (AG-2604), the model this spec reads (gemini-vertex.chat.medium:anthropic:legacy), so every request returns 404 Publisher model ... claude-sonnet-4-5@20250929 was not found: https://github.com/Kong/kong-ee/actions/runs/48181966121. Moving the spec to Claude 5.x (aigw-master #23152) needs the gateway fix kong-ee #23626 (AG-1994, AG-1978), which next/3.17.x.x does not have."
+    reason: "Vertex retired Claude Sonnet 4.5 (AG-2604), the model this spec reads (gemini-vertex.chat.medium:anthropic:legacy), so every request returns 404 Publisher model ... claude-sonnet-4-5@20250929 was not found: next/3.17.x.x https://github.com/Kong/kong-ee/actions/runs/48181966121 and master https://github.com/Kong/kong-ee/actions/runs/47736094809 (PR #26122). Moving the spec to Claude 5.x (aigw-master #23152) needs the gateway fix kong-ee #23626 (AG-1994, AG-1978): neither next/3.17.x.x nor master has it (master backport #23874 is open)."
     owner: "tony.dong@konghq.com"
-    note: "Un-skip once #23626 is backported to next/3.17.x.x, together with the spec change from #23152 (Sonnet 5.5 on the global endpoint)."
+    note: "Un-skip once #23626 is backported to next/3.17.x.x and #23874 merges on master, together with the spec change from #23152 (Sonnet 5.5 on the global endpoint)."
     branches:
       - "next/3.17.x.x"
-      - "next/3.17.x.x^" # PRs into next/3.17.x.x, matched by PR base ref
+      - "master"
+    include_descendants: true
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
