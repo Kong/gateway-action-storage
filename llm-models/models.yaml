@@ -250,4 +250,11 @@ lines:
 
 # Exact branch names, applied last. Use one to try new model ids on a feature branch
 # before they reach a line. Remove the entry when the branch merges.
-branches: {}
+branches:
+  "ag-2166-mistral-large-4-validation":
+    reason: "AG-2166: check the Mistral specs against Mistral Large 4 before models.yaml common moves off the retiring Large 3 and Medium 3.5."
+    owner: "liangwen.chen@konghq.com"
+    note: "Temporary. Remove this entry when the AG-2166 validation ends."
+    models:
+      "mistral.chat.large": "mistral-large-4"
+      "mistral.chat.medium": "mistral-large-4"
