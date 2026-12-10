@@ -257,27 +257,6 @@ skips:
       - "release/3.16.0.4"
       - "release/3.16.0.5"
     include_descendants: true
-  - name: "ai-proxy-advanced-structured-output"
-    reason: "The monolithic structured-output spec on 3.11/3.12 and the older release patch branches hardcodes Claude Sonnet 4.5 (claude-sonnet-4-5-20250929 direct and claude-sonnet-4-5@20250929 on Vertex us-east5), retired on 2026-11-30 (AG-2604), so every request 404s. These lines predate the per-provider split, so the split-suite entry does not match them."
-    owner: "zexuan.luo@konghq.com"
-    note: "Un-skip when these lines are dropped or ported. Their filter-skip-tests.ts has no '^' support, so PRs into them cannot be covered by the skip list."
-    branches:
-      - "next/3.11.x.x"
-      - "next/3.11.0.13"
-      - "next/3.11.0.14"
-      - "next/3.12.x.x"
-      - "next/3.12.0.8"
-      - "next/3.13.0.6"
-      - "next/3.13.0.7"
-      - "next/3.14.0.7"
-      - "next/3.14.0.8"
-      - "next/3.14.0.9"
-      - "next/3.16.0.0"
-      - "release/3.12.*"
-      - "release/3.13.*"
-      - "release/3.14.*"
-      - "release/3.15.*"
-      - "release/3.16.*"
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
