@@ -115,9 +115,9 @@ common:
   "kimi.chat.medium": "kimi-k3"
   "meta.chat.small": "muse-ember-1.0"
   "meta.responses.small": "muse-ember-1.0"
-  "mistral.chat.large": "mistral-large-4-0"
+  "mistral.chat.large": "mistral-large-2512"
   "mistral.chat.large:dated": "mistral-large-2407"
-  "mistral.chat.medium": "mistral-large-4-0"
+  "mistral.chat.medium": "mistral-medium-2604"
   "mistral.chat.medium:ollama": "mistral"
   "mistral.chat.small": "mistral-small-latest"
   "mistral.embeddings.medium": "mistral-embed"
@@ -210,12 +210,6 @@ sets:
   "gemini-2.5": &gemini_2_5
     "gemini-vertex.chat.medium:bare": "gemini-2.5-pro"
     "gemini-vertex.chat.small": "gemini-2.5-flash"
-  # Mistral Large 4 always returns its reasoning as a thinking block in message.content. Only the
-  # AI Gateway lines have the Mistral driver code that turns that block into a string, so the
-  # API Gateway lines keep the models that Mistral retires on 2027-04-30 (AG-2166).
-  "mistral-large-3": &mistral_large_3
-    "mistral.chat.large": "mistral-large-2512"
-    "mistral.chat.medium": "mistral-medium-2604"
 
 # Only the lines whose models differ from common. A run uses exactly one line, and its models go on
 # top of common. master, aigw-master, next/X.Y.x.x (from 3.10) and aigw-next/X.Y.x (from 2.2) are
@@ -230,11 +224,6 @@ lines:
       <<: [*claude_4, *gemini_2_5]
   "aigw-release/2.2.2": *lacks_gemini_3_and_claude_5
   "aigw-release/2.2.3": *lacks_gemini_3_and_claude_5
-  "master": &no_mistral_large_4
-    reason: "Lacks the Mistral driver code for Large 4 thinking blocks (AG-2166). Mistral retires these models on 2027-04-30."
-    owner: "liangwen.chen@konghq.com"
-    models:
-      <<: *mistral_large_3
   "next/3.10.x.x":
     reason: "Lacks the Claude 5.x fix (#23139)."
     owner: "vincenzo.gasparo@konghq.com"
@@ -246,10 +235,6 @@ lines:
     models:
       <<: *claude_4
       "gemini.image-gen.medium": "imagen-4.0-generate-001"
-  "next/3.14.x.x": *no_mistral_large_4
-  "next/3.15.x.x": *no_mistral_large_4
-  "next/3.16.x.x": *no_mistral_large_4
-  "next/3.17.x.x": *no_mistral_large_4
   "release/3.14.0.17": *lacks_gemini_3_and_claude_5
   "release/3.14.0.18": *lacks_gemini_3_and_claude_5
   "release/3.15.0.7": &release_3_15_and_3_16
@@ -265,4 +250,11 @@ lines:
 
 # Exact branch names, applied last. Use one to try new model ids on a feature branch
 # before they reach a line. Remove the entry when the branch merges.
-branches: {}
+branches:
+  "ag-2166-mistral-large-4-validation":
+    reason: "AG-2166: check the Mistral specs against Mistral Large 4 before models.yaml common moves off the retiring Large 3 and Medium 3.5."
+    owner: "liangwen.chen@konghq.com"
+    note: "Temporary. Remove this entry when the AG-2166 validation ends."
+    models:
+      "mistral.chat.large": "mistral-large-4-0"
+      "mistral.chat.medium": "mistral-large-4-0"
