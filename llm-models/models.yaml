@@ -95,6 +95,7 @@ common:
   "gemini.chat.small:modelversion": "gemini-2.5-flash-079"
   "gemini.chat.small:prefix": "models/gemini-2.5-flash"
   "gemini.embeddings.medium": "gemini-embedding-001"
+  "gemini.embeddings.medium:2": "gemini-embedding-2"
   "gemini.image-gen.medium": "gemini-3.1-flash-lite-image"
   "gemini.realtime.medium": "gemini-live-2.5-flash-native-audio"
   "gemini.reasoning": "gemini-3-flash-preview"
