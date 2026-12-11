@@ -22,6 +22,7 @@ common:
   "azure-anthropic.chat.medium": "claude-sonnet-4-5-foundry"
   "azure-anthropic.chat.medium:5.5": "claude-sonnet-5-5"
   "azure-openai.chat.batch": "gpt-4.1-nano-batch"
+  "azure-openai.chat.small": "gpt-5-mini"
   "azure.rerank.medium": "semantic-ranker-default@latest"
   "baseten.chat.medium": "deepseek-ai/DeepSeek-V4-Flash-0731"
   "bedrock-amazon.chat.medium": "amazon.nova-pro-v1:0"
