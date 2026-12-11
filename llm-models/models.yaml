@@ -131,7 +131,7 @@ common:
   "openai.audio.medium": "gpt-4o-mini-audio-preview"
   "openai.chat.large": "gpt-6.2-astra"
   "openai.chat.large:dated": "gpt-6.2-astra"
-  "openai.chat.medium": "gpt-6.2-sol"
+  "openai.chat.medium": "gpt-5.6-terra"
   "openai.chat.medium:4.1": "gpt-4.1"
   "openai.chat.medium:4.1:dated": "gpt-4.1-2025-04-14"
   "openai.chat.medium:4o": "gpt-4o"
