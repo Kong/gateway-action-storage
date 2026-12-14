@@ -56,6 +56,9 @@ skips_all_branches:
   `describe` titles and the `it()` title, joined by spaces). `*` is a wildcard, so
   `"should proxy * successfully"` covers a dynamic title, and
   `"@ai: OpenAI Responses*"` covers a whole `describe`. Everything else is literal.
+- `name` must be an exact spec name, with no `*`: a branch whose filter predates
+  cases (see the last point) reads the entry as its bare `name`, so a wildcard there
+  would skip every matching spec as a whole, or the whole suite for `*`.
 - `branches`, `include_descendants`, wildcards and `reset_branches` work as for a
   whole-spec entry.
 - One spec can have a whole-spec entry and a `cases` entry (for example, whole spec
