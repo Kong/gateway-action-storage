@@ -98,6 +98,10 @@ skips_all_branches:
   - name: "ai-proxy-advanced-tools-use-bedrock"
     reason: "Defect AG-2676 ai-proxy-advanced: Bedrock Claude Sonnet 5.5 returns HTTP 500 \"no generation candidates received from Bedrock\" when an assistant turn mixes text and a tool call."
     owner: "zhaokun.li@konghq.com"
+  - name: "ai-proxy-advanced-vertex-interactions"
+    reason: "Deterministic, not a flake: on aigw-master head 3c966d7e51 a single-spec dispatch (hybrid, x64) fails on both attempts with 'AssertionError: stream events should carry event_id: expected undefined to be a string' at ai-proxy-advanced-interactions-test-suite.ts:902: https://github.com/Kong/kong-ee/actions/runs/49211327606"
+    owner: "liangwen.chen@konghq.com"
+    note: "Skips the whole file, so the suite's other 27 passing cases stop running too. The assertion needs a second stream event carrying a JSON event_id, and the live Vertex stream no longer provides one; un-skip once the cursor source (JSON field, SSE id: line, or a store: true body) is settled and the spec reads it correctly."
 
 # Set include_descendants: true for frozen or slow-moving branches.
 # A new commit on a listed branch stops skipping existing descendants until
