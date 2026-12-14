@@ -33,24 +33,28 @@ jobs:
         run: |
           set -euo pipefail
 
-          output=$(npm run --silent generate)
-          echo "Generated output: $output"
+          # Both outputs are a contract: the bare one for kong-ee branches whose filter predates
+          # cases, the --cases one for the branches that know the `name#case` token.
+          for flag in "" "--cases"; do
+            output=$(node generate.js $flag)
+            echo "Generated output${flag:+ ($flag)}: $output"
 
-          # ------------------------
-          # empty output = skip validation
-          # ------------------------
-          if [ -z "$output" ]; then
-            echo "Empty output, skipping format validation."
-            exit 0
-          fi
+            # ------------------------
+            # empty output = skip validation
+            # ------------------------
+            if [ -z "$output" ]; then
+              echo "Empty output, skipping format validation."
+              continue
+            fi
 
-          # ------------------------
-          # format: key:value;key:value
-          # ------------------------
-          printf '%s' "$output" | grep -qE '^([^:;]+:[^:;]+(;[^:;]+:[^:;]+)*)$' \
-            || {
-              echo "::error title=Invalid format::generate.js output format is invalid"
-              exit 1
-            }
+            # ------------------------
+            # format: key:value;key:value
+            # ------------------------
+            printf '%s' "$output" | grep -qE '^([^:;]+:[^:;]+(;[^:;]+:[^:;]+)*)$' \
+              || {
+                echo "::error title=Invalid format::generate.js${flag:+ $flag} output format is invalid"
+                exit 1
+              }
 
-          echo "generate.js output format is valid."
+            echo "generate.js${flag:+ $flag} output format is valid."
+          done
