@@ -95,7 +95,9 @@ check_file() {
   log info "[$LABEL] Pre-commit validation passed."
 }
 
-check_file "skipped-tests/skipped.yaml" "skipped-tests/tools" "skipped-tests"
-# The schema and the validator decide what a valid models.yaml is, so a change to either reruns it.
+# The schema and the validator decide what a valid skipped.yaml / models.yaml is, so a change to
+# either reruns the check on the data file.
+check_file "skipped-tests/skipped.yaml" "skipped-tests/tools" "skipped-tests" \
+  '^skipped-tests/(skipped\.yaml|schema\.json|tools/[^/]+\.(js|json))$'
 check_file "llm-models/models.yaml" "llm-models/tools" "llm-models" \
   '^llm-models/(models\.yaml|schema\.json|tools/[^/]+\.(js|json))$'
