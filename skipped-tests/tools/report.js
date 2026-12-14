@@ -8,6 +8,12 @@ const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const FILE = "skipped-tests/skipped.yaml";
 const NEW_DAYS = 7;
 const STALE_DAYS = 21;
+// Slack rejects a section whose text is over 3000 characters (invalid_blocks), and the whole post
+// fails. A list section is split into blocks under this size; the margin covers counting quirks.
+const SECTION_MAX = 2900;
+// One entry's line never takes more than this, so the case titles of one entry cannot fill a block.
+const LINE_MAX = 1000;
+const CASE_TITLE_MAX = 200;
 
 const data = yaml.load(fs.readFileSync(path.join(REPO, FILE), "utf8")) ?? {};
 
@@ -107,23 +113,49 @@ function divider() {
   blocks.push({ type: "divider" });
 }
 
+const clip = (s, max) => (s.length > max ? `${s.slice(0, max - 1)}…` : s);
+
 function bullet(entry) {
-  let head = `• \`${esc(entry.name)}\``;
-  if (Array.isArray(entry.cases) && entry.cases.length > 0) {
-    head += ` › ${entry.cases.map((title) => `"${esc(title)}"`).join(", ")}`;
-  }
-  head += ` — ${esc(entry.owner)} — ${ageTag(entry.addedDays)}`;
+  const head = `• \`${esc(entry.name)}\``;
+  let tail = ` — ${esc(entry.owner)} — ${ageTag(entry.addedDays)}`;
   if (entry.section === "skips") {
-    head += ` — ${esc((entry.branches ?? []).join(", "))}`;
+    tail += ` — ${esc((entry.branches ?? []).join(", "))}`;
   }
-  return head;
+  if (!Array.isArray(entry.cases) || entry.cases.length === 0) {
+    return head + tail;
+  }
+
+  // Every title while the line fits in LINE_MAX, then "+N more" for the rest.
+  const titles = entry.cases.map((title) => `"${esc(clip(title, CASE_TITLE_MAX))}"`);
+  const line = (shown) =>
+    `${head} › ${titles.slice(0, shown).join(", ")}${
+      shown < titles.length ? `, +${titles.length - shown} more` : ""
+    }${tail}`;
+  let shown = titles.length;
+  while (shown > 1 && line(shown).length > LINE_MAX) shown--;
+  return line(shown);
 }
 
-function entryList(entries) {
-  return entries
-    .sort((a, b) => (b.addedDays ?? -1) - (a.addedDays ?? -1) || a.name.localeCompare(b.name))
-    .map(bullet)
-    .join("\n");
+function sortedEntries(entries) {
+  return entries.sort(
+    (a, b) => (b.addedDays ?? -1) - (a.addedDays ?? -1) || a.name.localeCompare(b.name),
+  );
+}
+
+// A section with its title on the first block and the lines split over as many blocks as they
+// need, each under SECTION_MAX. A single line over SECTION_MAX is clipped, as the last resort.
+function mdList(title, lines) {
+  let text = title;
+  for (const raw of lines) {
+    const next = clip(raw, SECTION_MAX);
+    if (text.length + 1 + next.length > SECTION_MAX) {
+      md(text);
+      text = next;
+    } else {
+      text += `\n${next}`;
+    }
+  }
+  md(text);
 }
 
 const date = new Intl.DateTimeFormat("en-CA", {
@@ -151,12 +183,12 @@ md(summary);
 
 if (allBranch.length > 0) {
   divider();
-  md(`*Skipped on all branches (${allBranch.length})*\n${entryList(allBranch)}`);
+  mdList(`*Skipped on all branches (${allBranch.length})*`, sortedEntries(allBranch).map(bullet));
 }
 
 if (perBranch.length > 0) {
   divider();
-  md(`*Skipped on specific branches (${perBranch.length})*\n${entryList(perBranch)}`);
+  mdList(`*Skipped on specific branches (${perBranch.length})*`, sortedEntries(perBranch).map(bullet));
 }
 
 if (resets.length > 0) {
