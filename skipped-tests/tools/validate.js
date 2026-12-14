@@ -48,24 +48,69 @@ if (badTitles.length > 0) {
 // a test name must be unique within each section. An entry with cases counts as the name plus
 // its cases, so one spec can have a whole-spec entry and a cases entry, or two cases entries
 // with different cases (each on its own branches). The same scope twice is still a duplicate.
-const scopeOf = ({ name, cases }) =>
-  Array.isArray(cases) && cases.length > 0 ? `${name} (cases: ${[...cases].sort().join(" | ")})` : name;
+const hasCases = (entry) => Array.isArray(entry.cases) && entry.cases.length > 0;
+// The key compares the titles as a list, so a title that holds the label's " | " separator
+// cannot collide with the same text split into two titles.
+const scopeKeyOf = (entry) =>
+  JSON.stringify([entry.name, hasCases(entry) ? [...entry.cases].sort() : null]);
+const scopeLabelOf = (entry) =>
+  hasCases(entry) ? `${entry.name} (cases: ${[...entry.cases].sort().join(" | ")})` : entry.name;
 
 for (const [section, entries] of [
   ["skips_all_branches", data.skips_all_branches ?? []],
   ["skips", data.skips ?? []],
 ]) {
   const seen = new Set();
-  const dups = new Set();
+  const dups = new Map();
   for (const entry of entries) {
-    const scope = scopeOf(entry);
-    if (seen.has(scope)) dups.add(scope);
-    seen.add(scope);
+    const key = scopeKeyOf(entry);
+    if (seen.has(key)) dups.set(key, scopeLabelOf(entry));
+    seen.add(key);
   }
   if (dups.size > 0) {
-    console.error(`Duplicate test names in ${section}: ${[...dups].join(", ")}`);
+    console.error(`Duplicate test names in ${section}: ${[...dups.values()].join(", ")}`);
     process.exit(1);
   }
+}
+
+// A cases entry has no effect where a whole-spec entry of the same spec already skips the whole
+// file: on every branch, for a whole-spec entry in skips_all_branches, or on each of its branches
+// for one in skips (a branch with include_descendants needs a whole-spec entry with it too).
+// Typically the whole-spec entry was narrowed to cases and not deleted. Branches compare as
+// written, so an overlap that only a branch wildcard creates is not reported.
+const wholeAll = new Set((data.skips_all_branches ?? []).filter((e) => !hasCases(e)).map((e) => e.name));
+const wholeOnBranches = (data.skips ?? []).filter((e) => !hasCases(e));
+const coveredOn = (entry, branch) =>
+  wholeOnBranches.some(
+    (whole) =>
+      whole.name === entry.name &&
+      (whole.branches ?? []).includes(branch) &&
+      (whole.include_descendants === true || entry.include_descendants !== true),
+  );
+
+const deadEntries = [];
+for (const [section, entries] of [
+  ["skips_all_branches", data.skips_all_branches ?? []],
+  ["skips", data.skips ?? []],
+]) {
+  entries.forEach((entry, i) => {
+    if (!hasCases(entry)) return;
+    let where = "";
+    if (wholeAll.has(entry.name)) {
+      where = "on every branch (skips_all_branches)";
+    } else if (section === "skips" && (entry.branches ?? []).every((branch) => coveredOn(entry, branch))) {
+      where = `on ${entry.branches.join(", ")}`;
+    }
+    if (where) deadEntries.push({ at: `/${section}/${i}`, name: entry.name, where });
+  });
+}
+if (deadEntries.length > 0) {
+  for (const { at, name, where } of deadEntries) {
+    console.error(
+      `Validation failed at "${at}": the cases entry of "${name}" has no effect, because a whole-spec entry already skips the spec ${where}. Delete one of the two entries.`,
+    );
+  }
+  process.exit(1);
 }
 
 // a branch name must appear at most once in reset_branches

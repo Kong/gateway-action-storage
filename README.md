@@ -63,7 +63,10 @@ skips_all_branches:
   whole-spec entry.
 - One spec can have a whole-spec entry and a `cases` entry (for example, whole spec
   on an old release, one case everywhere else), or two `cases` entries with
-  different cases on different branches.
+  different cases on different branches. Validation rejects a `cases` entry that a
+  whole-spec entry of the same spec already covers on all its branches: it would
+  have no effect. Narrowing a whole-spec skip to cases means deleting the whole-spec
+  entry.
 - A skipped case is skipped like `it.skip`: its `beforeEach`/`afterEach` do not run.
   The `before`/`after` hooks of its `describe` still run, so a failure in a hook
   needs a whole-spec entry. A case that later cases depend on (it creates what they
