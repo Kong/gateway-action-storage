@@ -17,12 +17,10 @@ const CASE_TITLE_MAX = 200;
 
 const data = yaml.load(fs.readFileSync(path.join(REPO, FILE), "utf8")) ?? {};
 
-// An entry with cases is its own skip: the key holds its cases, so the age of a spec's
-// whole-spec entry and of its cases entries are tracked apart.
-const keyOf = (section, entry) =>
-  Array.isArray(entry.cases) && entry.cases.length > 0
-    ? `${section}:${entry.name}#${[...entry.cases].sort().join("|")}`
-    : `${section}:${entry.name}`;
+// The age follows the spec, not its cases: adding or editing a case, or narrowing a whole-spec
+// entry to cases, keeps the age, so a stale skip stays stale. Two entries of one spec in a
+// section (whole-spec and cases, or cases on different branches) show the older age.
+const keyOf = (section, entry) => `${section}:${entry.name}`;
 
 function lastAddedTimestamps() {
   let commits;
