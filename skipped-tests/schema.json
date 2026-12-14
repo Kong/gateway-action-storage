@@ -32,6 +32,16 @@
           "items": { "type": "string", "pattern": "^\\S(.*\\S)?$" },
           "description": "Mocha test titles to skip inside the spec, instead of the whole file. A title matches the it() title or the full title (describe chain and it title); * is a wildcard."
         }
+      },
+      "if": { "required": ["cases"] },
+      "then": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[^#*]+$",
+            "description": "With cases, an exact spec name, no * wildcard: a kong-ee branch whose filter predates cases skips every spec the name matches, as a whole."
+          }
+        }
       }
     },
     "global_entry": {
