@@ -21,10 +21,20 @@ const encodeCase = (title) =>
     (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`,
   );
 
-const tokensOf = (entry) =>
-  withCases && Array.isArray(entry.cases) && entry.cases.length > 0
-    ? entry.cases.map((title) => `${entry.name}#${encodeCase(title)}`)
-    : [entry.name];
+const tokensOf = (entry) => {
+  if (!withCases || !Array.isArray(entry.cases) || entry.cases.length === 0) {
+    return [entry.name];
+  }
+  try {
+    return entry.cases.map((title) => `${entry.name}#${encodeCase(title)}`);
+  } catch {
+    // A title encodeURIComponent rejects (a lone UTF-16 surrogate, which validate.js reports)
+    // skips the whole spec, as on a branch whose filter predates cases, instead of failing the
+    // run: kong-ee then falls back to an empty skip list, and every other skip is lost. Nothing
+    // goes to stderr, because kong-ee reads it into the skip list (2>&1).
+    return [entry.name];
+  }
+};
 
 const parts = [];
 

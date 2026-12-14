@@ -23,6 +23,28 @@ if (!validate(data)) {
   process.exit(1);
 }
 
+// generate.js --cases percent-encodes every case title. A title encodeURIComponent rejects (a lone
+// UTF-16 surrogate, e.g. a "\uD83D" escape in a double-quoted YAML string) passes the schema, and
+// generate.js then skips the whole spec instead of the case.
+const badTitles = [];
+for (const section of ["skips_all_branches", "skips"]) {
+  (data[section] ?? []).forEach((entry, i) => {
+    (entry.cases ?? []).forEach((title, j) => {
+      try {
+        encodeURIComponent(title);
+      } catch {
+        badTitles.push(`/${section}/${i}/cases/${j}`);
+      }
+    });
+  });
+}
+if (badTitles.length > 0) {
+  for (const at of badTitles) {
+    console.error(`Validation failed at "${at}": not valid Unicode (lone UTF-16 surrogate)`);
+  }
+  process.exit(1);
+}
+
 // a test name must be unique within each section. An entry with cases counts as the name plus
 // its cases, so one spec can have a whole-spec entry and a cases entry, or two cases entries
 // with different cases (each on its own branches). The same scope twice is still a duplicate.
