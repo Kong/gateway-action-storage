@@ -200,15 +200,22 @@ if (resets.length > 0) {
   );
 }
 
+// generate.js renders a cases entry as its bare name for a kong-ee branch whose filter predates
+// cases, so there the entry skips the whole spec, not only the cases the bullet lists.
+const footer = [];
+if ([...allBranch, ...perBranch].some((e) => Array.isArray(e.cases) && e.cases.length > 0)) {
+  footer.push(
+    "Cases entries (›) skip the whole spec on kong-ee branches without the case filter (<https://github.com/Kong/kong-ee/pull/26790|kong-ee#26790>).",
+  );
+}
+footer.push(
+  `See <https://github.com/Kong/gateway-action-storage/blob/main/skipped-tests/skipped.yaml|skipped.yaml> for details`,
+);
+
 divider();
 blocks.push({
   type: "context",
-  elements: [
-    {
-      type: "mrkdwn",
-      text: `See <https://github.com/Kong/gateway-action-storage/blob/main/skipped-tests/skipped.yaml|skipped.yaml> for details`,
-    },
-  ],
+  elements: [{ type: "mrkdwn", text: footer.join("\n") }],
 });
 
 const empty = allBranch.length === 0 && perBranch.length === 0 && resets.length === 0;
