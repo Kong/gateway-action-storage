@@ -35,6 +35,7 @@ common:
   "azure-openai.embeddings.small": "text-embedding-3-small"
   "azure-openai.image-gen.large": "gpt-image-1.5"
   "azure-openai.realtime.medium": "gpt-realtime"
+  "azure-openai.reasoning": "gpt-5-mini"
   "azure-openai.responses.small": "gpt-5.6-luna"
   "azure-openai.stt.medium": "gpt-4o-mini-transcribe"
   "azure-openai.tts.medium": "gpt-4o-mini-tts"
@@ -86,9 +87,11 @@ common:
   "dashscope.chat.medium": "qwen-plus"
   "dashscope.embeddings.large": "text-embedding-v4"
   "dashscope.embeddings.medium": "text-embedding-v3"
+  "dashscope.reasoning": "qwen-plus"
   "databricks.chat.medium": "databricks-gpt-oss-20b"
   "databricks.chat.small:claude": "databricks-claude-haiku-5-5"
   "databricks.embeddings.large": "databricks-gte-large-en"
+  "databricks.reasoning": "databricks-gpt-oss-20b"
   "deepseek.chat.medium": "deepseek-chat"
   "deepseek.chat.small": "deepseek-v4-flash"
   "deepseek.reasoning": "deepseek-reasoner"
@@ -158,6 +161,7 @@ common:
   "mistral.chat.medium:ollama": "mistral"
   "mistral.chat.small": "mistral-small-latest"
   "mistral.embeddings.medium": "mistral-embed"
+  "mistral.reasoning": "mistral-small-latest"
   "mistral.vision.medium": "pixtral-12b-2409"
   "ollama.chat.medium": "llama3.1-8b"
   "ollama.chat.medium:legacy": "llama2"
@@ -223,6 +227,7 @@ common:
   "typesafe.decisions.standard": "jev-latest"
   "vercel.chat.large": "openai/gpt-oss-120b"
   "vercel.chat.small": "openai/gpt-5.4-mini"
+  "vercel.reasoning": "openai/gpt-oss-120b"
   "vercel.vision.small": "openai/gpt-5-nano"
   "vllm.chat.medium:mock": "mistral-7b"
   "xai.chat.large": "grok-4.3"
@@ -231,6 +236,7 @@ common:
   "xai.chat.medium:fast": "grok-4-1-fast-reasoning"
   "xai.chat.medium:latest": "grok-4-latest"
   "xai.image-gen.medium": "grok-imagine-image"
+  "xai.reasoning": "grok-4.3"
 
 # Groups of models that several lines pin. A line merges one with `<<: *name`; a key the line
 # sets itself wins over the merged one. Two sets never share a key.
