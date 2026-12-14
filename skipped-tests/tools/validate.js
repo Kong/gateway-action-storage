@@ -23,24 +23,35 @@ if (!validate(data)) {
   process.exit(1);
 }
 
-// generate.js --cases percent-encodes every case title. A title encodeURIComponent rejects (a lone
-// UTF-16 surrogate, e.g. a "\uD83D" escape in a double-quoted YAML string) passes the schema, and
-// generate.js then skips the whole spec instead of the case.
+// Case titles the schema accepts but that do not do what they say:
+// - one encodeURIComponent rejects (a lone UTF-16 surrogate, e.g. a "\uD83D" escape in a
+//   double-quoted YAML string): generate.js --cases percent-encodes every title, and for this one
+//   skips the whole spec instead of the case;
+// - one made only of '*': it marks every test pending, but Mocha still runs the before/after
+//   hooks of the spec's describes, so a broken setup still fails the run. That is a whole-spec
+//   entry's job, which does not load the spec at all.
 const badTitles = [];
 for (const section of ["skips_all_branches", "skips"]) {
   (data[section] ?? []).forEach((entry, i) => {
     (entry.cases ?? []).forEach((title, j) => {
+      const at = `/${section}/${i}/cases/${j}`;
       try {
         encodeURIComponent(title);
       } catch {
-        badTitles.push(`/${section}/${i}/cases/${j}`);
+        badTitles.push({ at, why: "not valid Unicode (lone UTF-16 surrogate)" });
+      }
+      if (/^\*+$/.test(title)) {
+        badTitles.push({
+          at,
+          why: `a case of only "*" skips every test but still runs the spec's before/after hooks. To skip the whole spec, remove "cases"`,
+        });
       }
     });
   });
 }
 if (badTitles.length > 0) {
-  for (const at of badTitles) {
-    console.error(`Validation failed at "${at}": not valid Unicode (lone UTF-16 surrogate)`);
+  for (const { at, why } of badTitles) {
+    console.error(`Validation failed at "${at}": ${why}`);
   }
   process.exit(1);
 }
