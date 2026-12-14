@@ -70,7 +70,8 @@ skips_all_branches:
 - A skipped case is skipped like `it.skip`: its `beforeEach`/`afterEach` do not run.
   The `before`/`after` hooks of its `describe` still run, so a failure in a hook
   needs a whole-spec entry. A case that later cases depend on (it creates what they
-  use) makes them fail: skip them too, or the whole spec.
+  use) makes them fail: skip them too, or the whole spec. For the same reason,
+  validation rejects a case of only `*`: to skip every test, use a whole-spec entry.
 - A case that matches no test of the spec prints a `::warning::` in the job log: the
   title changed, or the entry has a typo.
 - A kong-ee branch whose filter predates cases (kong-ee
