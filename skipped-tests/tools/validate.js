@@ -23,16 +23,22 @@ if (!validate(data)) {
   process.exit(1);
 }
 
-// a test name must be unique within each section
+// a test name must be unique within each section. An entry with cases counts as the name plus
+// its cases, so one spec can have a whole-spec entry and a cases entry, or two cases entries
+// with different cases (each on its own branches). The same scope twice is still a duplicate.
+const scopeOf = ({ name, cases }) =>
+  Array.isArray(cases) && cases.length > 0 ? `${name} (cases: ${[...cases].sort().join(" | ")})` : name;
+
 for (const [section, entries] of [
   ["skips_all_branches", data.skips_all_branches ?? []],
   ["skips", data.skips ?? []],
 ]) {
   const seen = new Set();
   const dups = new Set();
-  for (const { name } of entries) {
-    if (seen.has(name)) dups.add(name);
-    seen.add(name);
+  for (const entry of entries) {
+    const scope = scopeOf(entry);
+    if (seen.has(scope)) dups.add(scope);
+    seen.add(scope);
   }
   if (dups.size > 0) {
     console.error(`Duplicate test names in ${section}: ${[...dups].join(", ")}`);

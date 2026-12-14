@@ -75,6 +75,10 @@ writes a file, and it prints an empty line when there is nothing to skip.
   listed branch stops the skip for existing descendants until they rebase. A
   deleted branch or a fork PR fails open (the spec runs). README.md has the full
   usage guide.
+- `cases` (both sections): skip only these test cases of the spec. A case matches
+  the Mocha `it()` title or the full title; `*` is a wildcard. Without the
+  field, the entry skips the whole spec. A kong-ee branch whose filter predates
+  cases skips the whole spec. README.md has the usage guide and its limits.
 - `reset_branches`: a branch listed here runs with no skips applied at all.
   Use it to clear inherited skips on a hotfix or release branch.
 - All three sections are optional; a missing or empty section means no skips of
@@ -88,6 +92,10 @@ writes a file, and it prints an empty line when there is nothing to skip.
 - `note` is optional, and is the place for ticket links and unskip conditions.
 - Test names must be unique within each section. A test needing different skips
   on different branches goes in one `skips` entry listing all those branches.
+  An entry with `cases` counts as the name plus its cases, so a whole-spec entry
+  and a `cases` entry of the same spec can coexist.
+- `name` cannot contain `#`. `cases` is a non-empty list of unique titles, each
+  without leading or trailing whitespace.
 - `reset_branches` values must be unique.
 - `include_descendants` is a boolean, only valid in `skips` entries, and cannot
   combine with wildcard branch names.
@@ -104,6 +112,14 @@ this branch's tip", older filters ignore it because no real branch name contains
 Empty output is valid and means "no skips". The CI workflow asserts this shape
 with a regex, so do not change the separator, the `all` key, the `reset` token or
 the `^` marker without coordinating with consumer repos.
+
+`generate.js --cases` renders an entry with `cases` as one `name#case` token per
+case, the case percent-encoded (everything outside `[A-Za-z0-9._~-]` except the
+`*` wildcard), so the token fits the same regex. Only kong-ee's
+`resolve-skip-e2e-list` action passes the flag, on branches whose filter applies
+the token to single test cases. Without the flag the entry renders as its bare
+name: branches with an older filter keep skipping the whole spec. Both outputs
+are checked in CI, and both are a contract.
 
 ### Editing conventions
 

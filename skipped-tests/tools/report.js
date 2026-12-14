@@ -11,6 +11,13 @@ const STALE_DAYS = 21;
 
 const data = yaml.load(fs.readFileSync(path.join(REPO, FILE), "utf8")) ?? {};
 
+// An entry with cases is its own skip: the key holds its cases, so the age of a spec's
+// whole-spec entry and of its cases entries are tracked apart.
+const keyOf = (section, entry) =>
+  Array.isArray(entry.cases) && entry.cases.length > 0
+    ? `${section}:${entry.name}#${[...entry.cases].sort().join("|")}`
+    : `${section}:${entry.name}`;
+
 function lastAddedTimestamps() {
   let commits;
   try {
@@ -49,7 +56,7 @@ function lastAddedTimestamps() {
     if (doc && typeof doc === "object") {
       for (const section of ["skips_all_branches", "skips"]) {
         for (const entry of doc[section] ?? []) {
-          entries.add(`${section}:${entry.name}`);
+          entries.add(keyOf(section, entry));
         }
       }
     }
@@ -65,7 +72,7 @@ const lastAdded = lastAddedTimestamps();
 
 function withAge(section, entries) {
   return entries.map((entry) => {
-    const ts = lastAdded[`${section}:${entry.name}`];
+    const ts = lastAdded[keyOf(section, entry)];
     const days = ts == null ? null : Math.floor((Date.now() - ts) / 86400000);
     return { ...entry, section, addedDays: days };
   });
@@ -101,7 +108,11 @@ function divider() {
 }
 
 function bullet(entry) {
-  let head = `• \`${esc(entry.name)}\` — ${esc(entry.owner)} — ${ageTag(entry.addedDays)}`;
+  let head = `• \`${esc(entry.name)}\``;
+  if (Array.isArray(entry.cases) && entry.cases.length > 0) {
+    head += ` › ${entry.cases.map((title) => `"${esc(title)}"`).join(", ")}`;
+  }
+  head += ` — ${esc(entry.owner)} — ${ageTag(entry.addedDays)}`;
   if (entry.section === "skips") {
     head += ` — ${esc((entry.branches ?? []).join(", "))}`;
   }

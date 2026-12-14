@@ -35,8 +35,50 @@ reset_branches:
 | note | No | Additional context, ticket links, etc. |
 | branches | Yes (in skips only) | Branches this skip applies to |
 | include_descendants | No (in skips only) | Also skip branches whose head contains a listed branch's tip. Frozen or slow-moving branches only — see below |
+| cases | No | Skip only these test cases of the spec instead of the whole file — see below |
 
 All top-level sections are optional. If a section is absent or empty, no skips are applied for that category.
+
+## cases
+
+An entry with `cases` skips only the listed test cases of the spec; the rest of the spec runs.
+
+```yaml
+skips_all_branches:
+  - name: "ai-proxy-advanced-responses-openai"
+    cases:
+      - "should proxy Responses API compact request to openai successfully"
+    reason: "OpenAI /responses/compact answers HTTP 500: <run URL>"
+    owner: "email@konghq.com"
+```
+
+- A case matches a test when it equals the `it()` title, or the full title (the
+  `describe` titles and the `it()` title, joined by spaces). `*` is a wildcard, so
+  `"should proxy * successfully"` covers a dynamic title, and
+  `"@ai: OpenAI Responses*"` covers a whole `describe`. Everything else is literal.
+- `branches`, `include_descendants`, wildcards and `reset_branches` work as for a
+  whole-spec entry.
+- One spec can have a whole-spec entry and a `cases` entry (for example, whole spec
+  on an old release, one case everywhere else), or two `cases` entries with
+  different cases on different branches.
+- A skipped case is skipped like `it.skip`: its `beforeEach`/`afterEach` do not run.
+  The `before`/`after` hooks of its `describe` still run, so a failure in a hook
+  needs a whole-spec entry. A case that later cases depend on (it creates what they
+  use) makes them fail: skip them too, or the whole spec.
+- A case that matches no test of the spec prints a `::warning::` in the job log: the
+  title changed, or the entry has a typo.
+- A kong-ee branch whose filter predates cases (kong-ee
+  `spec-ee/kong-api-tests/test/shared/skip-test-cases.ts` absent) skips the **whole spec** for a `cases`
+  entry, as it would have before cases existed.
+
+### Check a cases entry locally (kong-ee `spec-ee/kong-api-tests`)
+
+```bash
+export SKIP_E2E_TEST="$(node <gateway-action-storage>/skipped-tests/tools/generate.js --cases)"
+export GITHUB_REF=refs/heads/<branch> E2E_SKIPPED_CASES_FILE=/tmp/e2e-skipped-cases.json
+npx tsx test/shared/filter-skip-tests.ts test/gateway/<path>/<spec>.spec.ts   # writes the cases file
+TEST_APP=gateway npm run test-spec -- --spec=<spec>                          # the cases show as pending
+```
 
 ## include_descendants
 
