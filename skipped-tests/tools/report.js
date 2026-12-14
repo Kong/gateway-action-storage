@@ -123,8 +123,13 @@ function bullet(entry) {
     return head + tail;
   }
 
+  // A title goes in a code span, as the name does, so Slack shows its * _ ~ as written instead of
+  // as bold, italic or strikethrough. A backtick would close the span, and mrkdwn cannot escape
+  // it, so it shows as the look-alike ˋ (U+02CB).
   // Every title while the line fits in LINE_MAX, then "+N more" for the rest.
-  const titles = entry.cases.map((title) => `"${esc(clip(title, CASE_TITLE_MAX))}"`);
+  const titles = entry.cases.map(
+    (title) => `\`${esc(clip(title, CASE_TITLE_MAX)).replace(/`/g, "ˋ")}\``,
+  );
   const line = (shown) =>
     `${head} › ${titles.slice(0, shown).join(", ")}${
       shown < titles.length ? `, +${titles.length - shown} more` : ""
