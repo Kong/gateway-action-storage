@@ -74,6 +74,11 @@ skips_all_branches:
   validation rejects a case of only `*`: to skip every test, use a whole-spec entry.
 - A case that matches no test of the spec prints a `::warning::` in the job log: the
   title changed, or the entry has a typo.
+- A `name` that matches no spec file of the branch prints a log line in the filter
+  step, not a warning: `Skip list test case '<case>' of <name> skips nothing`. The
+  name has a typo, or the branch does not have that spec. The skip list is shared by
+  every branch, and a spec can be absent from an older one, so the filter cannot tell
+  the two apart.
 - A kong-ee branch whose filter predates cases (kong-ee
   `spec-ee/kong-api-tests/test/shared/skip-test-cases.ts` absent) skips the **whole spec** for a `cases`
   entry, as it would have before cases existed.
