@@ -264,10 +264,11 @@ sets:
   "gemini-2.5": &gemini_2_5
     "gemini-vertex.chat.medium:bare": "gemini-2.5-pro"
     "gemini-vertex.chat.small": "gemini-2.5-flash"
-  # Mistral Large 4 always returns its reasoning as a thinking block in message.content. Only the
-  # AI Gateway lines have the Mistral driver code that turns that block into a string, so the
-  # API Gateway lines keep the models that Mistral retires on 2027-04-30 (AG-2166).
-  "mistral-large-3": &mistral_large_3
+  # Mistral Large 4 always returns its reasoning as a thinking block in message.content. The
+  # Mistral driver of these lines does not turn that block into a string, and the tools-use spec
+  # fails on it. The same set holds the ids of the lines that keep the old models until Mistral
+  # retires them on 2027-04-30 (AG-2166).
+  "mistral-retiring": &mistral_retiring
     "mistral.chat.large": "mistral-large-2512"
     "mistral.chat.medium": "mistral-medium-2604"
 
@@ -277,27 +278,23 @@ sets:
 # otherwise it follows the line it came from. Lines with the same models and reason share one
 # entry through an alias.
 lines:
-  "aigw-next/2.3.x": &keeps_mistral_large_3_spec
+  "aigw-next/2.3.x":
     reason: "The thinking-unsupported spec still runs Mistral, and Mistral Large 4 fails it (AG-2166). Mistral retires these models on 2027-04-30."
     owner: "liangwen.chen@konghq.com"
     models:
-      <<: *mistral_large_3
-  "aigw-release/2.2.1": &aigw_lacks_gemini_3_claude_5_keeps_mistral_large_3
-    reason: "Lacks the Gemini 3 fix (#23109) and the Claude 5.x fix (#23139). The thinking-unsupported spec still runs Mistral, and Mistral Large 4 fails it (AG-2166)."
+      <<: *mistral_retiring
+  "aigw-release/2.2.1": &lacks_gemini_3_and_claude_5
+    reason: "Lacks the Gemini 3 fix (#23109) and the Claude 5.x fix (#23139)."
     owner: "vincenzo.gasparo@konghq.com"
     models:
-      <<: [*claude_4, *gemini_2_5, *mistral_large_3]
-  "aigw-release/2.2.2": *aigw_lacks_gemini_3_claude_5_keeps_mistral_large_3
-  "aigw-release/2.2.3": *aigw_lacks_gemini_3_claude_5_keeps_mistral_large_3
-  "aigw-release/2.2.4": *keeps_mistral_large_3_spec
-  "aigw-release/2.3.1": *keeps_mistral_large_3_spec
-  "aigw-release/2.3.2": *keeps_mistral_large_3_spec
-  "aigw-release/2.3.3": *keeps_mistral_large_3_spec
+      <<: [*claude_4, *gemini_2_5]
+  "aigw-release/2.2.2": *lacks_gemini_3_and_claude_5
+  "aigw-release/2.2.3": *lacks_gemini_3_and_claude_5
   "master": &no_mistral_large_4
     reason: "Lacks the Mistral driver code for Large 4 thinking blocks (AG-2166). Mistral retires these models on 2027-04-30."
     owner: "liangwen.chen@konghq.com"
     models:
-      <<: *mistral_large_3
+      <<: *mistral_retiring
   "next/3.10.x.x":
     reason: "Lacks the Claude 5.x fix (#23139)."
     owner: "vincenzo.gasparo@konghq.com"
@@ -307,28 +304,24 @@ lines:
     reason: "Lacks the Claude 5.x fix (#23139) and the Mistral driver code for Large 4 thinking blocks (AG-2166). The imagen pin comes from the repository variable this line used before, which recorded no reason."
     owner: "vincenzo.gasparo@konghq.com"
     models:
-      <<: [*claude_4, *mistral_large_3]
+      <<: [*claude_4, *mistral_retiring]
       "gemini.image-gen.medium": "imagen-4.0-generate-001"
   "next/3.14.x.x": *no_mistral_large_4
   "next/3.15.x.x": *no_mistral_large_4
   "next/3.16.x.x": *no_mistral_large_4
   "next/3.17.x.x": *no_mistral_large_4
-  "release/3.14.0.17": &lacks_gemini_3_claude_5_mistral_large_4
-    reason: "Lacks the Gemini 3 fix (#23109), the Claude 5.x fix (#23139) and the Mistral driver code for Large 4 thinking blocks (AG-2166)."
-    owner: "vincenzo.gasparo@konghq.com"
-    models:
-      <<: [*claude_4, *gemini_2_5, *mistral_large_3]
-  "release/3.14.0.18": *lacks_gemini_3_claude_5_mistral_large_4
+  "release/3.14.0.17": *lacks_gemini_3_and_claude_5
+  "release/3.14.0.18": *lacks_gemini_3_and_claude_5
   "release/3.15.0.7": &release_3_15_and_3_16
-    reason: "Lacks the Gemini 3 fix (#23109), the Claude 5.x fix (#23139) and the Mistral driver code for Large 4 thinking blocks (AG-2166). The Bedrock :bare pin comes from the repository variable this line used before, which recorded no reason."
+    reason: "Lacks the Gemini 3 fix (#23109) and the Claude 5.x fix (#23139). The Bedrock :bare pin comes from the repository variable this line used before, which recorded no reason."
     owner: "vincenzo.gasparo@konghq.com"
     models:
-      <<: [*claude_4, *gemini_2_5, *mistral_large_3]
+      <<: [*claude_4, *gemini_2_5]
       "bedrock-anthropic.chat.medium:bare": "anthropic.claude-sonnet-4-5-20250929-v1:0"
-  "release/3.15.0.8": *lacks_gemini_3_claude_5_mistral_large_4
+  "release/3.15.0.8": *lacks_gemini_3_and_claude_5
   "release/3.16.0.2": *release_3_15_and_3_16
-  "release/3.16.0.3": *lacks_gemini_3_claude_5_mistral_large_4
-  "release/3.16.0.4": *lacks_gemini_3_claude_5_mistral_large_4
+  "release/3.16.0.3": *lacks_gemini_3_and_claude_5
+  "release/3.16.0.4": *lacks_gemini_3_and_claude_5
 
 # Exact branch names, applied last. Use one to try new model ids on a feature branch
 # before they reach a line. Remove the entry when the branch merges.
