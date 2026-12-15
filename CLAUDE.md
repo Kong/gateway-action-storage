@@ -97,6 +97,15 @@ writes a file, and it prints an empty line when there is nothing to skip.
   and a `cases` entry of the same spec can coexist.
 - `name` cannot contain `#`. `cases` is a non-empty list of unique titles, each
   without leading or trailing whitespace.
+- With `cases`, `name` cannot contain `*`: a kong-ee branch whose filter predates
+  cases reads the bare name, and would skip every spec it matches as a whole.
+- validate.js rejects a case made only of `*` (it marks every test pending, but
+  the `before`/`after` hooks of the spec still run: use a whole-spec entry), and a
+  case that is not valid Unicode (a lone UTF-16 surrogate, which generate.js
+  cannot encode).
+- validate.js rejects a `cases` entry that a whole-spec entry of the same spec
+  already skips on all its branches: it has no effect. Branches compare as
+  written, so an overlap that only a branch wildcard creates is not reported.
 - `reset_branches` values must be unique.
 - `include_descendants` is a boolean, only valid in `skips` entries, and cannot
   combine with wildcard branch names.
