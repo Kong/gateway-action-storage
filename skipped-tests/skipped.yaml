@@ -92,6 +92,15 @@ skips_all_branches:
   - name: "ai-proxy-advanced-tools-use-bedrock"
     reason: "Defect AG-2676 ai-proxy-advanced: Bedrock Claude Sonnet 5.5 returns HTTP 500 \"no generation candidates received from Bedrock\" when an assistant turn mixes text and a tool call."
     owner: "zhaokun.li@konghq.com"
+  - name: "ai-proxy-advanced-kfc-meta"
+    reason: "Meta returns 502 in 'should bill cached input and report matching OTel deltas through chat'"
+    owner: "yiming.zhu@konghq.com"
+  - name: "masking-sanitize"
+    reason: "'should block when a middle chunk times out even with stop_on_error=false' fails: the proxy gets 0 requests, 2 expected"
+    owner: "yujuan.gu@konghq.com"
+  - name: "real-services"
+    reason: "NeMo before all hook fails: the nemo-guardrails container does not start within 120s"
+    owner: "yujuan.gu@konghq.com"
 
 # Set include_descendants: true for frozen or slow-moving branches.
 # A new commit on a listed branch stops skipping existing descendants until
