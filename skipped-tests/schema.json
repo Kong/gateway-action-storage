@@ -30,7 +30,7 @@
           "minItems": 1,
           "uniqueItems": true,
           "items": { "type": "string", "pattern": "^\\S(.*\\S)?$" },
-          "description": "Mocha test titles to skip inside the spec, instead of the whole file. A title matches the it() title or the full title (describe chain and it title); * is a wildcard."
+          "description": "Mocha test titles to skip inside the spec, instead of the whole file. A title matches the it() title or the full title (describe chain and it title); * is a wildcard, \\* a literal * and \\\\ a literal \\."
         }
       },
       "if": { "required": ["cases"] },

@@ -76,9 +76,10 @@ writes a file, and it prints an empty line when there is nothing to skip.
   deleted branch or a fork PR fails open (the spec runs). README.md has the full
   usage guide.
 - `cases` (both sections): skip only these test cases of the spec. A case matches
-  the Mocha `it()` title or the full title; `*` is a wildcard. Without the
-  field, the entry skips the whole spec. A kong-ee branch whose filter predates
-  cases skips the whole spec. README.md has the usage guide and its limits.
+  the Mocha `it()` title or the full title; `*` is a wildcard, `\*` a literal
+  `*` and `\\` a literal `\`. Without the field, the entry skips the whole spec.
+  A kong-ee branch whose filter predates cases skips the whole spec. README.md
+  has the usage guide and its limits.
 - `reset_branches`: a branch listed here runs with no skips applied at all.
   Use it to clear inherited skips on a hotfix or release branch.
 - All three sections are optional; a missing or empty section means no skips of
@@ -114,8 +115,9 @@ with a regex, so do not change the separator, the `all` key, the `reset` token o
 the `^` marker without coordinating with consumer repos.
 
 `generate.js --cases` renders an entry with `cases` as one `name#case` token per
-case, the case percent-encoded (everything outside `[A-Za-z0-9._~-]` except the
-`*` wildcard), so the token fits the same regex. Only kong-ee's
+case, the case percent-encoded (everything outside `[A-Za-z0-9._~-]` except `*`,
+which stays raw: the escape `\*` for a literal `*` becomes `%5C*`), so the token
+fits the same regex. Only kong-ee's
 `resolve-skip-e2e-list` action passes the flag, on branches whose filter applies
 the token to single test cases. Without the flag the entry renders as its bare
 name: branches with an older filter keep skipping the whole spec. Both outputs

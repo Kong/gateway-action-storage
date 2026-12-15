@@ -55,7 +55,26 @@ skips_all_branches:
 - A case matches a test when it equals the `it()` title, or the full title (the
   `describe` titles and the `it()` title, joined by spaces). `*` is a wildcard, so
   `"should proxy * successfully"` covers a dynamic title, and
-  `"@ai: OpenAI Responses*"` covers a whole `describe`. Everything else is literal.
+  `"@ai: OpenAI Responses*"` covers a whole `describe`.
+
+  | In the case         | Matches                      |
+  | ------------------- | ---------------------------- |
+  | `*`                 | Any text, empty text too     |
+  | `\*`                | One `*`                      |
+  | `\\`                | One `\`                      |
+  | Any other character | Itself (a lone `\` included) |
+
+- Test titles need no change: `*` and `\` stay allowed in them. A title with a `*`
+  works as it is, because the wildcard also matches the `*`. Write `\*` only when
+  the bare `*` would also match another test of the spec. In YAML, write the escape
+  in single quotes, or double each backslash in double quotes. `"\*"` is not valid
+  YAML, and validation fails:
+
+  ```yaml
+  cases:
+    - 'should be able to receive message with generate_\*'
+    # The same case in double quotes: "should be able to receive message with generate_\\*"
+  ```
 - `name` must be an exact spec name, with no `*`: a branch whose filter predates
   cases (see the last point) reads the entry as its bare `name`, so a wildcard there
   would skip every matching spec as a whole, or the whole suite for `*`.

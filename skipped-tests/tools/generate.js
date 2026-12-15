@@ -14,7 +14,8 @@ const withCases = process.argv.slice(2).includes("--cases");
 
 // Percent-encode a case title. After the '#' the token then holds only [A-Za-z0-9._~*%-]: no
 // ',' ';' or ':' separator, no '#', and no regex metacharacter an older filter could choke on.
-// '*' stays as it is, because it is the wildcard.
+// '*' stays as it is, because it is the wildcard. The escape '\*' (a literal '*') becomes '%5C*':
+// kong-ee decodes it back to '\*' and its matcher reads the escape.
 const encodeCase = (title) =>
   encodeURIComponent(title).replace(
     /[!'()]/g,
