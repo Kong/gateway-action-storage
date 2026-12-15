@@ -92,14 +92,6 @@ skips_all_branches:
   - name: "ai-proxy-advanced-tools-use-bedrock"
     reason: "Defect AG-2676 ai-proxy-advanced: Bedrock Claude Sonnet 5.5 returns HTTP 500 \"no generation candidates received from Bedrock\" when an assistant turn mixes text and a tool call."
     owner: "zhaokun.li@konghq.com"
-  - name: "ai-proxy-advanced-vertex-interactions"
-    reason: "Deterministic, not a flake: on aigw-master head 3c966d7e51 a single-spec dispatch (hybrid, x64) fails on both attempts with 'AssertionError: stream events should carry event_id: expected undefined to be a string' at ai-proxy-advanced-interactions-test-suite.ts:902: https://github.com/Kong/kong-ee/actions/runs/49211327606"
-    owner: "liangwen.chen@konghq.com"
-    note: "Skips the whole file, so the suite's other 27 passing cases stop running too. The assertion needs a second stream event carrying a JSON event_id, and the live Vertex stream no longer provides one; un-skip once the cursor source (JSON field, SSE id: line, or a store: true body) is settled and the spec reads it correctly."
-  - name: "ai-proxy-advanced-responses-openai"
-    reason: "OpenAI /responses/compact answers HTTP 500 with type=internal_error ('failed to finish compaction parser: canonical streaming parser failed: No message start token <|message|>'), failing 'should proxy Responses API compact request to openai successfully'. Reproduces on aigw-master with no PR change, both attempts of https://github.com/Kong/kong-ee/actions/runs/49245772275; the same case passed on aigw-master the day before (run 49075195399)."
-    owner: "jp.zhou@konghq.com"
-    note: "Whole-file skip: the spec's other 5 passing cases (plugin create, streaming, log usage, readback, input_tokens) stop running too, because the list matches spec files and not test cases. Azure's compact case lives in its own spec and keeps running. Remove this entry once /compact answers 200 again, or when an openai-only skipCompactionTests change lands in kong-api-tests. Tracking: AG-2758 was cancelled, so reopen it or file a new ticket."
 
 # Set include_descendants: true for frozen or slow-moving branches.
 # A new commit on a listed branch stops skipping existing descendants until
