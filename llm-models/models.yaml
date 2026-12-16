@@ -188,6 +188,7 @@ common:
   "openai.chat.nano": "gpt-6-luna"
   "openai.chat.nano:4.1": "gpt-6-luna"
   "openai.chat.nano:dated": "gpt-6-luna"
+  "openai.chat.nano:gpt6:luna": "gpt-6-luna"
   "openai.chat.small": "gpt-6.1-terra"
   "openai.chat.small:4.1": "gpt-4.1-mini"
   "openai.chat.small:4.1:dated": "gpt-4.1-mini-2025-04-14"
