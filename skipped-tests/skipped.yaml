@@ -101,6 +101,10 @@ skips_all_branches:
   - name: "real-services"
     reason: "NeMo before all hook fails: the nemo-guardrails container does not start within 120s"
     owner: "yujuan.gu@konghq.com"
+  - name: "ai-proxy-advanced-batch-openai"
+    reason: "openai.chat.nano now resolves to gpt-6-luna (models.yaml 20ea36e), and OpenAI batches on that model take too long to complete for the spec"
+    owner: "vincenzo.gasparo@konghq.com"
+    note: "un-skip once gpt-6-luna batches complete within the spec's polling window, or the spec moves to a faster batch model"
 
 # Set include_descendants: true for frozen or slow-moving branches.
 # A new commit on a listed branch stops skipping existing descendants until
