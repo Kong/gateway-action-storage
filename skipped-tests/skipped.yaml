@@ -256,3 +256,4 @@ reset_branches:
   - "kally-tests"
   - "test/aigw-master/ai-semantic-cache"
   - "backport-22771-to-next/3.17.x.x"
+  - "25976/merge"
