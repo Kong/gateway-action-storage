@@ -37,7 +37,7 @@ common:
   "azure-openai.realtime.medium": "gpt-realtime"
   "azure-openai.reasoning": "gpt-5-mini"
   "azure-openai.responses.small": "gpt-5.6-luna"
-  "azure-openai.stt.medium": "gpt-4o-mini-transcribe"
+  "azure-openai.stt.medium": "gpt-transcribe"
   "azure-openai.tts.medium": "gpt-4o-mini-tts"
   "azure-openai.video.medium": "sora-2"
   "azure.rerank.medium": "semantic-ranker-default@latest"
