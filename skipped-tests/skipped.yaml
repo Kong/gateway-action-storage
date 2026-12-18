@@ -29,6 +29,24 @@ skips_all_branches:
     reason: "The Kimi (Moonshot) account is suspended for insufficient balance: every call returns 429 exceeded_current_quota_error (checked 2026-12-17 16:08 UTC)."
     owner: "vincenzo.gasparo@konghq.com"
     note: "unskip all Kimi specs once the Kimi account is recharged"
+  - name: "ai-proxy-advanced-anthropic-format"
+    cases:
+      - "*Provider: kimi-passthrough *"
+    reason: "Kimi returns HTTP 429 (exceeded_current_quota_error)."
+    owner: "vincenzo.gasparo@konghq.com"
+    note: "Remove when Kimi quota is restored."
+  - name: "ai-proxy-anthropic-count-tokens"
+    cases:
+      - "*AI Proxy Advanced Kimi Anthropic Count Tokens *"
+    reason: "Kimi returns HTTP 429 (exceeded_current_quota_error)."
+    owner: "vincenzo.gasparo@konghq.com"
+    note: "Remove when Kimi quota is restored."
+  - name: "dynamic-pricing-region-no-region"
+    cases:
+      - "should bill factor 1 and warn for azure, kimi and dashscope targets whose catalog entry carries region_factor"
+    reason: "Kimi returns HTTP 429 (exceeded_current_quota_error) in this shared case."
+    owner: "vincenzo.gasparo@konghq.com"
+    note: "Remove when Kimi quota is restored or the test is split by provider."
   - name: "ai-proxy-advanced-audio"
     reason: "Failing on every aigw-master run: 'Logs should contain proxy information: expected undefined to exist' at ai-proxy-advanced-audio.spec.ts:322 (azure transcribe); possibly an upstream change, under investigation by Zexuan: https://github.com/Kong/kong-ee/actions/runs/50091540279/job/154500389185"
     owner: "yi.jin@konghq.com"
@@ -142,38 +160,6 @@ skips_all_branches:
 # A new commit on a listed branch stops skipping existing descendants until
 # their heads include the updated tip.
 skips:
-  - name: "ai-proxy-advanced-anthropic-format"
-    cases:
-      - "*Provider: kimi-passthrough *"
-    reason: "Kimi returns HTTP 429 (exceeded_current_quota_error)."
-    owner: "vincenzo.gasparo@konghq.com"
-    note: "Remove when Kimi quota is restored."
-    branches:
-      - "aigw-master"
-      - "aigw-next/2.4.x"
-      - "aigw-next/2.2.x"
-    include_descendants: true
-  - name: "ai-proxy-anthropic-count-tokens"
-    cases:
-      - "*AI Proxy Advanced Kimi Anthropic Count Tokens *"
-    reason: "Kimi returns HTTP 429 (exceeded_current_quota_error)."
-    owner: "vincenzo.gasparo@konghq.com"
-    note: "Remove when Kimi quota is restored."
-    branches:
-      - "aigw-master"
-      - "aigw-next/2.4.x"
-      - "aigw-next/2.2.x"
-    include_descendants: true
-  - name: "dynamic-pricing-region-no-region"
-    cases:
-      - "should bill factor 1 and warn for azure, kimi and dashscope targets whose catalog entry carries region_factor"
-    reason: "Kimi returns HTTP 429 (exceeded_current_quota_error) in this shared case."
-    owner: "vincenzo.gasparo@konghq.com"
-    note: "Remove when Kimi quota is restored or the test is split by provider."
-    branches:
-      - "aigw-master"
-      - "aigw-next/2.4.x"
-    include_descendants: true
   - name: "ai-proxy-advanced-restful"
     reason: "faile on 3.13.x.x:  https://github.com/Kong/kong-ee/actions/runs/41614527307/job/125874505232?pr=22583"
     owner: "yiming.zhu@konghq.com"
