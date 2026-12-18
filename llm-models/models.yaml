@@ -42,6 +42,7 @@ common:
   "azure-openai.video.medium": "sora-2"
   "azure.rerank.medium": "semantic-ranker-default@latest"
   "baseten.chat.medium": "deepseek-ai/DeepSeek-V4-Flash-0731"
+  "bedrock-amazon.chat.ergo": "global.amazon.ergo-1.0"
   "bedrock-amazon.chat.medium": "amazon.nova-pro-v1:0"
   "bedrock-amazon.chat.small": "amazon.nova-lite-v1:0"
   "bedrock-amazon.chat.small:global": "global.amazon.nova-2-lite-v1:0"
