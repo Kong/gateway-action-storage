@@ -223,27 +223,6 @@ skips:
     owner: "vincenzo.gasparo@konghq.com"
     note: *pre_24163_guardrails_note
     branches: *pre_24163_guardrails_branches
-  - name: "ai-guardrail-output-mode"
-    cases:
-      - "*with ai-gcp-model-armor (guarding_mode: OUTPUT) INPUT should NOT be blocked should pass clean input through"
-      - "*with ai-gcp-model-armor (guarding_mode: OUTPUT) INPUT should NOT be blocked should NOT block harmful input content (OUTPUT mode ignores input)"
-    reason: "GCP Model Armor flags response metadata as PERSON_NAME and blocks clean replies."
-    owner: "vincenzo.gasparo@konghq.com"
-    note: "Remove each ref once it includes the fix from kong-ee #22783."
-    branches:
-      - "27079/merge"
-      - "master"
-      - "27086/merge"
-      - "backport-26872-27005-27062-to-aigw-next/2.2.x"
-      - "aigw-next/2.2.x"
-      - "27087/merge"
-      - "next/3.17.x.x"
-      - "27088/merge"
-      - "next/3.16.x.x"
-      - "27089/merge"
-      - "next/3.15.x.x"
-      - "27090/merge"
-      - "next/3.14.x.x"
   - name: "ai-guardrail-gemini-llm-format"
     reason: "AG-1770: the ai-aws-guardrails masking case returns 400 'at least one contents field is required' on the 2.2 releases, which lack kong-ee #22745 (mask the in-use body): https://github.com/Kong/kong-ee/actions/runs/45364325669/job/138906584328"
     owner: "michael.xiong@konghq.com"
