@@ -322,6 +322,15 @@ lines:
   "next/3.17.x.x": *no_mistral_large_4
   "release/3.14.0.17": *lacks_gemini_3_and_claude_5
   "release/3.14.0.18": *lacks_gemini_3_and_claude_5
+  "release/3.14.0.22": &lacks_openai_upgrade_fix
+    reason: "CVE-only release without the OpenAI model upgrade fix (kong-ee #26706, on the next lines as #26715-#26717). gpt-6.1-terra rejects max_tokens, gpt-5.6-terra rejects tool calls unless reasoning_effort is none, and the Azure specs use openai.chat.small as a deployment name that Azure does not have. The Mistral pins are the ones its next line uses."
+    owner: "meng.wang@konghq.com"
+    note: "Remove once the release has shipped (kong-ee #27233, #27234, #27235)."
+    models:
+      <<: *mistral_retiring
+      "openai.chat.medium": "gpt-4.1"
+      "openai.chat.small": "gpt-4.1-mini"
+  "release/3.15.0.12": *lacks_openai_upgrade_fix
   "release/3.15.0.7": &release_3_15_and_3_16
     reason: "Lacks the Gemini 3 fix (#23109) and the Claude 5.x fix (#23139). The Bedrock :bare pin comes from the repository variable this line used before, which recorded no reason."
     owner: "vincenzo.gasparo@konghq.com"
@@ -332,6 +341,7 @@ lines:
   "release/3.16.0.2": *release_3_15_and_3_16
   "release/3.16.0.3": *lacks_gemini_3_and_claude_5
   "release/3.16.0.4": *lacks_gemini_3_and_claude_5
+  "release/3.16.0.6": *lacks_openai_upgrade_fix
 
 # Exact branch names, applied last. Use one to try new model ids on a feature branch
 # before they reach a line. Remove the entry when the branch merges.
