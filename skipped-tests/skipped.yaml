@@ -308,6 +308,7 @@ skips:
       - "release/3.16.0.4"
       - "release/3.16.0.5"
       - "release/3.16.0.6"
+      - "release/3.17.0.0"
       - "release/3.17.0.1"
     include_descendants: true
   - name: "real-services"
