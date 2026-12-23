@@ -308,6 +308,7 @@ skips:
       - "release/3.16.0.4"
       - "release/3.16.0.5"
       - "release/3.16.0.6"
+      - "release/3.17.0.1"
     include_descendants: true
   - name: "real-services"
     reason: "Unrelated to kong-ee #26790: the NeMo guardrails image is amd64-only, so on arm64 the NeMo context's before hook fails with exec format error. An untagged it.skip makes the hook run on non-weekly lanes too (spec added in kong-ee #25849): https://github.com/Kong/kong-ee/actions/runs/49396763119/job/152091137667"
