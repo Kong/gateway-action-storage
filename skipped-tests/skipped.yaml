@@ -158,6 +158,16 @@ skips_all_branches:
     reason: "openai.chat.nano now resolves to gpt-6-luna (models.yaml 20ea36e), and OpenAI batches on that model take too long to complete for the spec"
     owner: "vincenzo.gasparo@konghq.com"
     note: "un-skip once gpt-6-luna batches complete within the spec's polling window, or the spec moves to a faster batch model"
+  - name: "ai-proxy-advanced-tools-use-vercel"
+    reason: "The Vercel AI Gateway user budget is used up: every call returns 402 (Current spend: $10.00, limit: $10.00). First seen in https://github.com/Kong/kong-ee/actions/runs/51515779726/job/159299737504?pr=27327"
+    owner: "michael.xiong@konghq.com"
+    note: "Remove when the Vercel AI Gateway budget is raised."
+  - name: "ai-proxy-advanced-anthropic-format"
+    cases:
+      - "*Provider: vercel-passthrough *"
+    reason: "The Vercel AI Gateway user budget is used up: every call returns 402 (Current spend: $10.00, limit: $10.00). First seen in https://github.com/Kong/kong-ee/actions/runs/51515779726/job/159299737504?pr=27327"
+    owner: "michael.xiong@konghq.com"
+    note: "Remove when the Vercel AI Gateway budget is raised."
 
 # Set include_descendants: true for frozen or slow-moving branches.
 # A new commit on a listed branch stops skipping existing descendants until
@@ -317,20 +327,6 @@ skips:
     note: "remove once kong-ee #26790 is merged"
     branches:
       - "AG-2770-skip-test-cases"
-  - name: "ai-proxy-advanced-tools-use-vercel"
-    reason: "The Vercel AI Gateway user budget is used up: every call returns 402 (Current spend: $10.00, limit: $10.00). First seen in https://github.com/Kong/kong-ee/actions/runs/51515779726/job/159299737504?pr=27327"
-    owner: "michael.xiong@konghq.com"
-    note: "Remove when the Vercel AI Gateway budget is raised."
-    branches: &aigw_2_4_3_branches
-      - "*aigw*2.4.3*" # aigw-release/2.4.3, aigw-2.4.3 and aigw-2.4.3-rc.* tags, and PRs from branches named after the release
-      - "aigw-release/2.4.3^" # PRs into aigw-release/2.4.3, matched by PR base ref
-  - name: "ai-proxy-advanced-anthropic-format"
-    cases:
-      - "*Provider: vercel-passthrough *"
-    reason: "The Vercel AI Gateway user budget is used up: every call returns 402 (Current spend: $10.00, limit: $10.00). First seen in https://github.com/Kong/kong-ee/actions/runs/51515779726/job/159299737504?pr=27327"
-    owner: "michael.xiong@konghq.com"
-    note: "Remove when the Vercel AI Gateway budget is raised."
-    branches: *aigw_2_4_3_branches
 
 reset_branches:
   - "test/unskip-ai-proxy-advanced-tools-use"
