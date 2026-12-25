@@ -32,7 +32,8 @@ jobs:
 
       - name: Dump skipped.yaml on failure
         if: failure()
-        run: cat skipped-tests/skipped.yaml
+        # The job runs in skipped-tests/tools (defaults.run.working-directory).
+        run: cat ../skipped.yaml
 
       - name: Generate final skip list
         run: |
