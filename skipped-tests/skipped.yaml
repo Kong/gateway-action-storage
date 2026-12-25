@@ -68,9 +68,6 @@ skips_all_branches:
   - name: "ai-proxy-advanced-chat-gemini-llama-endpoint-id"
     reason: "Flaky test"
     owner: "jp.zhou@konghq.com"
-  - name: "ai-proxy-advanced-realtime"
-    reason: "Flaky test"
-    owner: "jp.zhou@konghq.com"
   - name: "ai-proxy-advanced-anthropic-streaming"
     cases:
       - "should stream Anthropic format with tool_calls from vertex"
