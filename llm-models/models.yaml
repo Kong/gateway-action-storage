@@ -300,11 +300,6 @@ lines:
       <<: [*claude_4, *gemini_2_5]
   "aigw-release/2.2.2": *lacks_gemini_3_and_claude_5
   "aigw-release/2.2.3": *lacks_gemini_3_and_claude_5
-  "master": &no_mistral_large_4
-    reason: "Lacks the Mistral driver code for Large 4 thinking blocks (AG-2166). Mistral retires these models on 2027-04-30."
-    owner: "liangwen.chen@konghq.com"
-    models:
-      <<: *mistral_retiring
   "next/3.10.x.x":
     reason: "Lacks the Claude 5.x fix (#23139)."
     owner: "vincenzo.gasparo@konghq.com"
@@ -316,10 +311,6 @@ lines:
     models:
       <<: [*claude_4, *mistral_retiring]
       "gemini.image-gen.medium": "imagen-4.0-generate-001"
-  "next/3.14.x.x": *no_mistral_large_4
-  "next/3.15.x.x": *no_mistral_large_4
-  "next/3.16.x.x": *no_mistral_large_4
-  "next/3.17.x.x": *no_mistral_large_4
   "release/3.14.0.17": *lacks_gemini_3_and_claude_5
   "release/3.14.0.18": *lacks_gemini_3_and_claude_5
   "release/3.14.0.22": &lacks_openai_upgrade_fix
