@@ -324,3 +324,4 @@ reset_branches:
   - "backport-26927-to-next/3.15.x.x"
   - "backport-26927-to-next/3.14.x.x"
   - "backport-22771-to-next/3.17.x.x"
+  - "ag-2985-vertex-global-endpoint-3-17"
